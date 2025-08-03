@@ -43,10 +43,11 @@ Preferred communication style: Simple, everyday language.
 - **Smart Recommendations**: AI-driven job and connection suggestions
 
 ### Web3 Blockchain Integration
-- **Wallets Supported**: MetaMask (Ethereum/Polygon) and Phantom (Solana)
-- **Payment Processing**: Platform fee collection before job posting
-- **Networks**: Ethereum, Polygon, and Solana blockchain support
-- **Transaction Verification**: On-chain payment verification for job posting fees
+- **Wallets Supported**: MetaMask (EVM chains) and Phantom (Solana)
+- **Multi-Chain Support**: Ethereum, Polygon, BSC, Avalanche, Arbitrum, Optimism, Fantom, and Solana
+- **Payment Processing**: Platform fee collection before job posting with network-specific rates
+- **Network Switching**: Automatic network detection and switching capabilities
+- **Transaction Verification**: On-chain payment verification across all supported networks
 
 ## External Dependencies
 

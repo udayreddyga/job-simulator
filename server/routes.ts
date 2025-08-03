@@ -215,6 +215,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         case 'polygon':
           verification = await web3Service.verifyPolygonTransaction(transactionHash, requiredAmount);
           break;
+        case 'bsc':
+        case 'binance':
+          verification = await web3Service.verifyBscTransaction(transactionHash, requiredAmount);
+          break;
+        case 'avalanche':
+        case 'avax':
+          verification = await web3Service.verifyAvalancheTransaction(transactionHash, requiredAmount);
+          break;
+        case 'arbitrum':
+          verification = await web3Service.verifyArbitrumTransaction(transactionHash, requiredAmount);
+          break;
+        case 'optimism':
+          verification = await web3Service.verifyOptimismTransaction(transactionHash, requiredAmount);
+          break;
+        case 'fantom':
+        case 'ftm':
+          verification = await web3Service.verifyFantomTransaction(transactionHash, requiredAmount);
+          break;
         case 'solana':
           verification = await web3Service.verifySolanaTransaction(transactionHash, requiredAmount);
           break;

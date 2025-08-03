@@ -56,7 +56,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
           const chainId = await window.ethereum.request({ method: 'eth_chainId' });
           
-          const networkName = chainId === '0x1' ? 'ethereum' : 'polygon';
+          // Map chain IDs to network names
+          const networkMap: { [key: string]: string } = {
+            '0x1': 'ethereum',
+            '0x89': 'polygon', 
+            '0x38': 'bsc',
+            '0xa86a': 'avalanche',
+            '0xa4b1': 'arbitrum',
+            '0xa': 'optimism',
+            '0xfa': 'fantom'
+          };
+          
+          const networkName = networkMap[chainId] || 'ethereum';
           let walletAddress = accounts[0];
           
           // Normalize the wallet address to prevent checksum issues
@@ -178,7 +189,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           return txHash;
         }
       } else {
-        // Ethereum/Polygon
+        // EVM-compatible chains (Ethereum, Polygon, BSC, Avalanche, Arbitrum, Optimism, Fantom)
         if (typeof window.ethereum !== 'undefined') {
           const { ethers } = await import('ethers');
           

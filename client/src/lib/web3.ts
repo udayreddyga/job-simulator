@@ -214,7 +214,7 @@ export const isValidWalletAddress = (address: string, network: string): boolean 
   }
 };
 
-// Get network configuration
+// Get network configuration for multi-chain support
 export const getNetworkConfig = (network: string) => {
   const configs = {
     ethereum: {
@@ -234,6 +234,56 @@ export const getNetworkConfig = (network: string) => {
       nativeCurrency: {
         name: 'MATIC',
         symbol: 'MATIC',
+        decimals: 18
+      }
+    },
+    bsc: {
+      chainId: '0x38',
+      chainName: 'BNB Smart Chain',
+      rpcUrls: ['https://bsc-dataseed.binance.org'],
+      nativeCurrency: {
+        name: 'BNB',
+        symbol: 'BNB',
+        decimals: 18
+      }
+    },
+    avalanche: {
+      chainId: '0xa86a',
+      chainName: 'Avalanche C-Chain',
+      rpcUrls: ['https://api.avax.network/ext/bc/C/rpc'],
+      nativeCurrency: {
+        name: 'AVAX',
+        symbol: 'AVAX',
+        decimals: 18
+      }
+    },
+    arbitrum: {
+      chainId: '0xa4b1',
+      chainName: 'Arbitrum One',
+      rpcUrls: ['https://arb1.arbitrum.io/rpc'],
+      nativeCurrency: {
+        name: 'Ether',
+        symbol: 'ETH',
+        decimals: 18
+      }
+    },
+    optimism: {
+      chainId: '0xa',
+      chainName: 'Optimism',
+      rpcUrls: ['https://mainnet.optimism.io'],
+      nativeCurrency: {
+        name: 'Ether',
+        symbol: 'ETH',
+        decimals: 18
+      }
+    },
+    fantom: {
+      chainId: '0xfa',
+      chainName: 'Fantom Opera',
+      rpcUrls: ['https://rpc.ftm.tools'],
+      nativeCurrency: {
+        name: 'Fantom',
+        symbol: 'FTM',
         decimals: 18
       }
     }

@@ -33,11 +33,16 @@ export class Web3Service {
       this.adminWallet = ethers.getAddress(defaultWallet.toLowerCase());
     }
     
-    // Required fees for job posting
+    // Required fees for job posting across multiple chains
     this.requiredFees = {
-      ethereum: "0.001", // ETH
-      polygon: "0.001",  // MATIC
-      solana: "0.01",    // SOL
+      ethereum: "0.001",    // ETH
+      polygon: "0.001",     // MATIC
+      bsc: "0.003",         // BNB
+      avalanche: "0.02",    // AVAX
+      arbitrum: "0.001",    // ETH on Arbitrum
+      optimism: "0.001",    // ETH on Optimism
+      fantom: "0.5",        // FTM
+      solana: "0.01",       // SOL
     };
   }
 
@@ -149,6 +154,202 @@ export class Web3Service {
         to: "",
       };
     }
+  }
+
+  async verifyBscTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {
+    try {
+      const provider = new ethers.JsonRpcProvider(
+        process.env.BSC_RPC_URL || 
+        "https://bsc-dataseed.binance.org"
+      );
+
+      const tx = await provider.getTransaction(txHash);
+      if (!tx) {
+        return this.createFailedVerification(txHash);
+      }
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      if (!receipt || receipt.status !== 1) {
+        return this.createFailedVerification(txHash, ethers.formatEther(tx.value), tx.from, tx.to || "");
+      }
+
+      const actualAmount = ethers.formatEther(tx.value);
+      const isValidAmount = parseFloat(actualAmount) >= parseFloat(expectedAmount);
+      const isValidRecipient = tx.to?.toLowerCase() === this.adminWallet.toLowerCase();
+
+      return {
+        isValid: isValidAmount && isValidRecipient,
+        transactionHash: txHash,
+        amount: actualAmount,
+        from: tx.from,
+        to: tx.to || "",
+        blockNumber: receipt.blockNumber,
+        timestamp: tx.blockNumber ? await this.getBlockTimestamp(provider, tx.blockNumber) : undefined,
+      };
+    } catch (error) {
+      console.error("Error verifying BSC transaction:", error);
+      return this.createFailedVerification(txHash);
+    }
+  }
+
+  async verifyAvalancheTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {
+    try {
+      const provider = new ethers.JsonRpcProvider(
+        process.env.AVALANCHE_RPC_URL || 
+        "https://api.avax.network/ext/bc/C/rpc"
+      );
+
+      const tx = await provider.getTransaction(txHash);
+      if (!tx) {
+        return this.createFailedVerification(txHash);
+      }
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      if (!receipt || receipt.status !== 1) {
+        return this.createFailedVerification(txHash, ethers.formatEther(tx.value), tx.from, tx.to || "");
+      }
+
+      const actualAmount = ethers.formatEther(tx.value);
+      const isValidAmount = parseFloat(actualAmount) >= parseFloat(expectedAmount);
+      const isValidRecipient = tx.to?.toLowerCase() === this.adminWallet.toLowerCase();
+
+      return {
+        isValid: isValidAmount && isValidRecipient,
+        transactionHash: txHash,
+        amount: actualAmount,
+        from: tx.from,
+        to: tx.to || "",
+        blockNumber: receipt.blockNumber,
+        timestamp: tx.blockNumber ? await this.getBlockTimestamp(provider, tx.blockNumber) : undefined,
+      };
+    } catch (error) {
+      console.error("Error verifying Avalanche transaction:", error);
+      return this.createFailedVerification(txHash);
+    }
+  }
+
+  async verifyArbitrumTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {
+    try {
+      const provider = new ethers.JsonRpcProvider(
+        process.env.ARBITRUM_RPC_URL || 
+        "https://arb1.arbitrum.io/rpc"
+      );
+
+      const tx = await provider.getTransaction(txHash);
+      if (!tx) {
+        return this.createFailedVerification(txHash);
+      }
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      if (!receipt || receipt.status !== 1) {
+        return this.createFailedVerification(txHash, ethers.formatEther(tx.value), tx.from, tx.to || "");
+      }
+
+      const actualAmount = ethers.formatEther(tx.value);
+      const isValidAmount = parseFloat(actualAmount) >= parseFloat(expectedAmount);
+      const isValidRecipient = tx.to?.toLowerCase() === this.adminWallet.toLowerCase();
+
+      return {
+        isValid: isValidAmount && isValidRecipient,
+        transactionHash: txHash,
+        amount: actualAmount,
+        from: tx.from,
+        to: tx.to || "",
+        blockNumber: receipt.blockNumber,
+        timestamp: tx.blockNumber ? await this.getBlockTimestamp(provider, tx.blockNumber) : undefined,
+      };
+    } catch (error) {
+      console.error("Error verifying Arbitrum transaction:", error);
+      return this.createFailedVerification(txHash);
+    }
+  }
+
+  async verifyOptimismTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {
+    try {
+      const provider = new ethers.JsonRpcProvider(
+        process.env.OPTIMISM_RPC_URL || 
+        "https://mainnet.optimism.io"
+      );
+
+      const tx = await provider.getTransaction(txHash);
+      if (!tx) {
+        return this.createFailedVerification(txHash);
+      }
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      if (!receipt || receipt.status !== 1) {
+        return this.createFailedVerification(txHash, ethers.formatEther(tx.value), tx.from, tx.to || "");
+      }
+
+      const actualAmount = ethers.formatEther(tx.value);
+      const isValidAmount = parseFloat(actualAmount) >= parseFloat(expectedAmount);
+      const isValidRecipient = tx.to?.toLowerCase() === this.adminWallet.toLowerCase();
+
+      return {
+        isValid: isValidAmount && isValidRecipient,
+        transactionHash: txHash,
+        amount: actualAmount,
+        from: tx.from,
+        to: tx.to || "",
+        blockNumber: receipt.blockNumber,
+        timestamp: tx.blockNumber ? await this.getBlockTimestamp(provider, tx.blockNumber) : undefined,
+      };
+    } catch (error) {
+      console.error("Error verifying Optimism transaction:", error);
+      return this.createFailedVerification(txHash);
+    }
+  }
+
+  async verifyFantomTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {
+    try {
+      const provider = new ethers.JsonRpcProvider(
+        process.env.FANTOM_RPC_URL || 
+        "https://rpc.ftm.tools"
+      );
+
+      const tx = await provider.getTransaction(txHash);
+      if (!tx) {
+        return this.createFailedVerification(txHash);
+      }
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      if (!receipt || receipt.status !== 1) {
+        return this.createFailedVerification(txHash, ethers.formatEther(tx.value), tx.from, tx.to || "");
+      }
+
+      const actualAmount = ethers.formatEther(tx.value);
+      const isValidAmount = parseFloat(actualAmount) >= parseFloat(expectedAmount);
+      const isValidRecipient = tx.to?.toLowerCase() === this.adminWallet.toLowerCase();
+
+      return {
+        isValid: isValidAmount && isValidRecipient,
+        transactionHash: txHash,
+        amount: actualAmount,
+        from: tx.from,
+        to: tx.to || "",
+        blockNumber: receipt.blockNumber,
+        timestamp: tx.blockNumber ? await this.getBlockTimestamp(provider, tx.blockNumber) : undefined,
+      };
+    } catch (error) {
+      console.error("Error verifying Fantom transaction:", error);
+      return this.createFailedVerification(txHash);
+    }
+  }
+
+  // Helper method to create failed verification responses
+  private createFailedVerification(
+    txHash: string, 
+    amount: string = "0", 
+    from: string = "", 
+    to: string = ""
+  ): PaymentVerification {
+    return {
+      isValid: false,
+      transactionHash: txHash,
+      amount,
+      from,
+      to,
+    };
   }
 
   async verifySolanaTransaction(txHash: string, expectedAmount: string): Promise<PaymentVerification> {

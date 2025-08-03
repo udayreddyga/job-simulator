@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Wallet, AlertCircle, CheckCircle, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import NetworkSwitcher from "./network-switcher";
 
 interface WalletConnectionModalProps {
   open: boolean;
@@ -61,6 +62,16 @@ export default function WalletConnectionModal({ open, onOpenChange }: WalletConn
         return 'Ethereum';
       case 'polygon':
         return 'Polygon';
+      case 'bsc':
+        return 'BNB Smart Chain';
+      case 'avalanche':
+        return 'Avalanche';
+      case 'arbitrum':
+        return 'Arbitrum';
+      case 'optimism':
+        return 'Optimism';
+      case 'fantom':
+        return 'Fantom';
       case 'solana':
         return 'Solana';
       default:
@@ -74,10 +85,41 @@ export default function WalletConnectionModal({ open, onOpenChange }: WalletConn
         return 'bg-blue-100 text-blue-800';
       case 'polygon':
         return 'bg-purple-100 text-purple-800';
+      case 'bsc':
+        return 'bg-yellow-100 text-yellow-800';
+      case 'avalanche':
+        return 'bg-red-100 text-red-800';
+      case 'arbitrum':
+        return 'bg-blue-100 text-blue-800';
+      case 'optimism':
+        return 'bg-red-100 text-red-800';
+      case 'fantom':
+        return 'bg-blue-100 text-blue-800';
       case 'solana':
         return 'bg-green-100 text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getNetworkSymbol = (net: string) => {
+    switch (net) {
+      case 'ethereum':
+      case 'arbitrum':
+      case 'optimism':
+        return 'ETH';
+      case 'polygon':
+        return 'MATIC';
+      case 'bsc':
+        return 'BNB';
+      case 'avalanche':
+        return 'AVAX';
+      case 'fantom':
+        return 'FTM';
+      case 'solana':
+        return 'SOL';
+      default:
+        return 'ETH';
     }
   };
 
@@ -111,7 +153,7 @@ export default function WalletConnectionModal({ open, onOpenChange }: WalletConn
                   <div>
                     <p className="text-xs text-green-600">Balance</p>
                     <p className="text-sm font-semibold text-green-800">
-                      {formatBalance(balance)} {network === 'solana' ? 'SOL' : network === 'polygon' ? 'MATIC' : 'ETH'}
+                      {formatBalance(balance)} {getNetworkSymbol(network || '')}
                     </p>
                   </div>
                 )}
@@ -125,6 +167,11 @@ export default function WalletConnectionModal({ open, onOpenChange }: WalletConn
                   <div className="text-sm space-y-1">
                     <p>• Ethereum: 0.001 ETH</p>
                     <p>• Polygon: 0.001 MATIC</p>
+                    <p>• BSC: 0.003 BNB</p>
+                    <p>• Avalanche: 0.02 AVAX</p>
+                    <p>• Arbitrum: 0.001 ETH</p>
+                    <p>• Optimism: 0.001 ETH</p>
+                    <p>• Fantom: 0.5 FTM</p>
                     <p>• Solana: 0.01 SOL</p>
                   </div>
                   <p className="text-xs">Fee required to post jobs and verify transactions</p>

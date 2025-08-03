@@ -72,9 +72,18 @@ export default function JobPostModal({ open, onOpenChange }: JobPostModalProps) 
     mutationFn: async () => {
       if (!network || !fees) throw new Error('Network or fees not available');
       
-      const feeRates = fees as { solana: string; polygon: string; ethereum: string };
-      const requiredAmount = network === 'solana' ? feeRates.solana : 
-                           network === 'polygon' ? feeRates.polygon : feeRates.ethereum;
+      const feeRates = fees as { 
+        solana: string; 
+        polygon: string; 
+        ethereum: string;
+        bsc: string;
+        avalanche: string;
+        arbitrum: string;
+        optimism: string;
+        fantom: string;
+      };
+      
+      const requiredAmount = feeRates[network as keyof typeof feeRates] || feeRates.ethereum;
       
       setPaymentStatus('processing');
       const txHash = await sendPayment(requiredAmount, 'temp-job-id');
@@ -156,12 +165,32 @@ export default function JobPostModal({ open, onOpenChange }: JobPostModalProps) 
   const getRequiredFee = () => {
     if (!fees || !network) return '0.001 ETH';
     
-    const feeRates = fees as { solana: string; polygon: string; ethereum: string };
+    const feeRates = fees as { 
+      solana: string; 
+      polygon: string; 
+      ethereum: string;
+      bsc: string;
+      avalanche: string;
+      arbitrum: string;
+      optimism: string;
+      fantom: string;
+    };
+    
     switch (network) {
       case 'solana':
         return `${feeRates.solana} SOL`;
       case 'polygon':
         return `${feeRates.polygon} MATIC`;
+      case 'bsc':
+        return `${feeRates.bsc} BNB`;
+      case 'avalanche':
+        return `${feeRates.avalanche} AVAX`;
+      case 'arbitrum':
+        return `${feeRates.arbitrum} ETH`;
+      case 'optimism':
+        return `${feeRates.optimism} ETH`;
+      case 'fantom':
+        return `${feeRates.fantom} FTM`;
       default:
         return `${feeRates.ethereum} ETH`;
     }
