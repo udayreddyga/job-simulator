@@ -23,32 +23,58 @@ export default function Home() {
   const unreadCount = Array.isArray(notifications) ? notifications.filter((n: any) => !n.isRead).length : 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
       <MobileHeader 
         unreadNotifications={unreadCount}
         onShowWallet={() => setShowWalletModal(true)}
       />
       
       <main className="pb-20">
-        <UserProfileCard />
-        
-        {/* Compact Welcome Cards */}
-        <div className="mx-4 mt-4 grid grid-cols-2 gap-3">
-          <div className="p-4 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg text-white">
-            <div className="text-2xl font-bold">245+</div>
-            <div className="text-xs text-blue-100">Professional Connections</div>
+        {/* Hero Section */}
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-400/20"></div>
+          <div className="relative px-6 py-8">
+            <div className="text-center text-white">
+              <h1 className="text-3xl font-bold mb-2">JobChain</h1>
+              <p className="text-cyan-200 text-sm">Web3 Professional Network</p>
+            </div>
+            
+            {/* Stats Row */}
+            <div className="flex justify-center space-x-8 mt-6">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white">245+</div>
+                <div className="text-xs text-cyan-200">Connections</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white">12</div>
+                <div className="text-xs text-cyan-200">Jobs</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white">98%</div>
+                <div className="text-xs text-cyan-200">Match Rate</div>
+              </div>
+            </div>
           </div>
-          <div className="p-4 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg text-white">
-            <div className="text-2xl font-bold">12</div>
-            <div className="text-xs text-purple-100">Active Opportunities</div>
-          </div>
-        </div>
-        
-        <div className="mx-4 mt-3 p-4 bg-white rounded-lg shadow-sm border">
-          <h3 className="font-semibold text-gray-900 mb-1">Welcome to JobChain</h3>
-          <p className="text-gray-600 text-sm">Connect with Web3 professionals and discover blockchain opportunities</p>
         </div>
 
+        {/* Quick Actions */}
+        <div className="px-6 -mt-4">
+          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
+            <div className="grid grid-cols-3 gap-3">
+              <button className="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 rounded-xl text-white text-center">
+                <div className="font-semibold text-sm">Find Jobs</div>
+              </button>
+              <button className="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl text-white text-center">
+                <div className="font-semibold text-sm">Network</div>
+              </button>
+              <button className="bg-gradient-to-r from-green-500 to-emerald-500 p-3 rounded-xl text-white text-center">
+                <div className="font-semibold text-sm">AI Match</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <UserProfileCard />
         <AIJobMatching />
         <SocialFeed 
           filter={feedFilter}

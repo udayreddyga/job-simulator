@@ -95,72 +95,72 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
   };
 
   return (
-    <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-      <CardContent className="p-3">
-        <div className="flex items-start space-x-3">
+    <div className="mx-6 mb-4">
+      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300">
+        <div className="flex items-start space-x-4">
           {/* Company Logo */}
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-lg">
             {job.companyLogoUrl ? (
               <img
                 src={job.companyLogoUrl}
                 alt={`${job.company} logo`}
-                className="w-8 h-8 rounded-lg object-cover"
+                className="w-12 h-12 rounded-2xl object-cover"
               />
             ) : (
-              <Building className="w-5 h-5 text-white" />
+              <Building className="w-6 h-6 text-white" />
             )}
           </div>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-3">
               <div className="min-w-0 flex-1">
-                <h4 className="font-semibold text-gray-900 truncate">{job.company || 'Company'}</h4>
-                <div className="flex items-center space-x-2 text-xs text-gray-500">
+                <h4 className="font-bold text-white text-lg">{job.company || 'Company'}</h4>
+                <div className="flex items-center space-x-2 text-xs text-cyan-200">
                   <Clock className="w-3 h-3" />
                   <span>{getTimeAgo(job.createdAt || new Date().toISOString())}</span>
                 </div>
               </div>
-              <div className="flex items-center space-x-1">
+              <div className="flex items-center space-x-2">
                 {job.paymentVerified && (
-                  <Badge variant="default" className="bg-green-100 text-green-800 text-xs">
-                    Verified
-                  </Badge>
+                  <span className="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                    ✓ Verified
+                  </span>
                 )}
-                <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">
-                  Hiring
+                <span className="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                  HIRING NOW
                 </span>
               </div>
             </div>
 
-            <div className="mb-3">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2">{job.title}</h3>
-              <p className="text-gray-600 text-sm line-clamp-3 mb-3">
+            <div className="mb-4">
+              <h3 className="font-bold text-white text-xl mb-2">{job.title}</h3>
+              <p className="text-white/80 text-sm leading-relaxed mb-4">
                 {job.description}
               </p>
 
               {/* Skills */}
               {job.skills && job.skills.length > 0 && (
-                <div className="flex flex-wrap gap-1 mb-3">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {job.skills.slice(0, 4).map((skill, index) => (
-                    <Badge key={index} variant="secondary" className="text-xs">
+                    <span key={index} className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">
                       {skill}
-                    </Badge>
+                    </span>
                   ))}
                   {job.skills.length > 4 && (
-                    <Badge variant="outline" className="text-xs">
+                    <span className="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-medium">
                       +{job.skills.length - 4} more
-                    </Badge>
+                    </span>
                   )}
                 </div>
               )}
 
               {/* Job Details */}
-              <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                <div className="flex items-center space-x-4 text-sm text-gray-500">
+              <div className="flex items-center justify-between pt-4 border-t border-white/20">
+                <div className="flex items-center space-x-4 text-sm text-cyan-200">
                   {job.budget && (
                     <div className="flex items-center">
                       <DollarSign className="w-4 h-4 mr-1" />
-                      <span>{formatSalary(job.budget)}</span>
+                      <span className="font-semibold">{formatSalary(job.budget)}</span>
                     </div>
                   )}
                   {job.location && (
@@ -171,47 +171,44 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
                   )}
                 </div>
                 
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-3">
                   <Button
                     onClick={() => applyMutation.mutate()}
                     disabled={applyMutation.isPending}
-                    className="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
-                    size="sm"
+                    className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-6 py-2 rounded-xl text-sm font-bold shadow-lg"
                   >
                     {applyMutation.isPending ? 'Applying...' : 'Apply Now'}
                   </Button>
                   <Button
-                    variant="ghost"
-                    size="icon"
                     onClick={toggleBookmark}
-                    className="h-8 w-8"
+                    className="bg-white/20 hover:bg-white/30 text-white rounded-xl p-2"
                   >
-                    <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current text-primary' : 'text-gray-400'}`} />
+                    <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current text-yellow-400' : ''}`} />
                   </Button>
                 </div>
               </div>
 
               {/* Social Actions (for feed view) */}
               {showSocialActions && (
-                <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-                  <div className="flex items-center space-x-4">
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/20">
+                  <div className="flex items-center space-x-6">
                     <button 
                       onClick={handleLike}
-                      className="flex items-center space-x-1 text-gray-500 hover:text-primary transition-colors"
+                      className="flex items-center space-x-2 text-white/70 hover:text-pink-400 transition-colors"
                     >
-                      <Heart className="w-4 h-4" />
-                      <span className="text-sm">{likes}</span>
+                      <Heart className="w-5 h-5" />
+                      <span className="text-sm font-medium">{likes}</span>
                     </button>
-                    <button className="flex items-center space-x-1 text-gray-500 hover:text-primary transition-colors">
-                      <MessageCircle className="w-4 h-4" />
-                      <span className="text-sm">{comments}</span>
+                    <button className="flex items-center space-x-2 text-white/70 hover:text-cyan-400 transition-colors">
+                      <MessageCircle className="w-5 h-5" />
+                      <span className="text-sm font-medium">{comments}</span>
                     </button>
                     <button 
                       onClick={handleShare}
-                      className="flex items-center space-x-1 text-gray-500 hover:text-primary transition-colors"
+                      className="flex items-center space-x-2 text-white/70 hover:text-green-400 transition-colors"
                     >
-                      <Share className="w-4 h-4" />
-                      <span className="text-sm">Share</span>
+                      <Share className="w-5 h-5" />
+                      <span className="text-sm font-medium">Share</span>
                     </button>
                   </div>
                 </div>
@@ -219,7 +216,7 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
             </div>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
