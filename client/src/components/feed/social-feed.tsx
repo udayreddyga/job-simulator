@@ -118,29 +118,41 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
   }
 
   return (
-    <section className="mt-3">
-      {/* Compact Filters */}
-      <div className="px-3 mb-3">
-        <div className="bg-white/10 backdrop-blur-lg rounded-xl p-1 border border-white/20">
-          <div className="flex space-x-1">
+    <section className="mt-4">
+      {/* LinkedIn-style Feed Tabs */}
+      <div className="px-4 mb-4">
+        <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div className="flex border-b border-gray-200">
             <Button
               onClick={() => onFilterChange('all')}
-              className={`text-xs ${filter === 'all' ? 'bg-cyan-500 text-white' : 'bg-transparent text-white hover:bg-white/10'}`}
-              size="sm"
+              className={`flex-1 py-3 text-sm font-medium border-b-2 transition-colors ${
+                filter === 'all' 
+                  ? 'border-blue-600 text-blue-600 bg-blue-50' 
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+              }`}
+              variant="ghost"
             >
-              All
+              All Posts
             </Button>
             <Button
               onClick={() => onFilterChange('jobs')}
-              className={`text-xs ${filter === 'jobs' ? 'bg-cyan-500 text-white' : 'bg-transparent text-white hover:bg-white/10'}`}
-              size="sm"
+              className={`flex-1 py-3 text-sm font-medium border-b-2 transition-colors ${
+                filter === 'jobs' 
+                  ? 'border-blue-600 text-blue-600 bg-blue-50' 
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+              }`}
+              variant="ghost"
             >
               Jobs
             </Button>
             <Button
               onClick={() => onFilterChange('network')}
-              className={`text-xs ${filter === 'network' ? 'bg-cyan-500 text-white' : 'bg-transparent text-white hover:bg-white/10'}`}
-              size="sm"
+              className={`flex-1 py-3 text-sm font-medium border-b-2 transition-colors ${
+                filter === 'network' 
+                  ? 'border-blue-600 text-blue-600 bg-blue-50' 
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+              }`}
+              variant="ghost"
             >
               Network
             </Button>
@@ -189,26 +201,23 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
               const isLiked = likedPosts.has(post.id);
               
               return (
-                <div key={post.id} className="mx-3 mb-3">
-                  <div className="bg-white/10 backdrop-blur-lg rounded-xl p-3 border border-white/20">
+                <div key={post.id} className="mx-4 mb-4">
+                  <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-4">
                     <div className="flex items-start space-x-3">
                       {/* User Avatar */}
-                      <div className="relative">
-                        <img
-                          src={post.author?.profileImageUrl || `https://ui-avatars.com/api/?name=${post.author?.firstName}+${post.author?.lastName}&background=0A66C2&color=fff`}
-                          alt={`${post.author?.firstName} ${post.author?.lastName}`}
-                          className="w-10 h-10 rounded-xl object-cover border border-cyan-400/50"
-                        />
-                        <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border border-white"></div>
-                      </div>
+                      <img
+                        src={post.author?.profileImageUrl || `https://ui-avatars.com/api/?name=${post.author?.firstName}+${post.author?.lastName}&background=0A66C2&color=fff`}
+                        alt={`${post.author?.firstName} ${post.author?.lastName}`}
+                        className="w-12 h-12 rounded-full object-cover"
+                      />
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-2">
                           <div className="min-w-0 flex-1">
-                            <h4 className="font-bold text-white text-xs">
+                            <h4 className="font-semibold text-gray-900 text-sm">
                               {post.author?.firstName} {post.author?.lastName}
                             </h4>
-                            <div className="flex items-center space-x-1 text-xs text-cyan-200">
+                            <div className="flex items-center space-x-1 text-xs text-gray-500">
                               {post.author?.title && (
                                 <>
                                   <span>{post.author.title}</span>
@@ -217,7 +226,7 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
                               )}
                               {post.author?.location && (
                                 <div className="flex items-center">
-                                  <MapPin className="w-2.5 h-2.5 mr-0.5" />
+                                  <MapPin className="w-3 h-3 mr-1" />
                                   {post.author.location}
                                 </div>
                               )}
@@ -226,41 +235,45 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
                           </div>
                           <Button
                             onClick={() => handleConnect(post.authorId, `${post.author?.firstName} ${post.author?.lastName}`)}
-                            className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-2 py-1 rounded-lg text-xs"
+                            variant="outline"
                             size="sm"
+                            className="text-blue-600 border-blue-600 hover:bg-blue-50"
                           >
-                            <UserPlus className="w-2.5 h-2.5 mr-0.5" />
+                            <UserPlus className="w-4 h-4 mr-1" />
                             Connect
                           </Button>
                         </div>
 
-                        <div className="mb-2">
-                          <p className="text-white/90 text-xs leading-relaxed line-clamp-3">{post.content}</p>
+                        <div className="mb-3">
+                          <p className="text-gray-800 text-sm leading-relaxed">{post.content}</p>
                         </div>
 
-                        {/* Social Actions */}
-                        <div className="flex items-center justify-between pt-2 border-t border-white/20">
-                          <div className="flex items-center space-x-4">
+                        {/* LinkedIn-style Social Actions */}
+                        <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+                          <div className="flex items-center space-x-6">
                             <button
                               onClick={() => handleLike(post.id)}
                               className={`flex items-center space-x-1 transition-colors ${
-                                isLiked ? 'text-pink-400' : 'text-white/70 hover:text-pink-400'
+                                isLiked ? 'text-blue-600' : 'text-gray-500 hover:text-blue-600'
                               }`}
                             >
-                              <Heart className={`w-3 h-3 ${isLiked ? 'fill-current' : ''}`} />
-                              <span className="text-xs">{(post.likes || 0) + (isLiked ? 1 : 0)}</span>
+                              <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
+                              <span className="text-sm">Like</span>
                             </button>
-                            <button className="flex items-center space-x-1 text-white/70 hover:text-cyan-400 transition-colors">
-                              <MessageCircle className="w-3 h-3" />
-                              <span className="text-xs">{post.comments || 0}</span>
+                            <button className="flex items-center space-x-1 text-gray-500 hover:text-blue-600 transition-colors">
+                              <MessageCircle className="w-4 h-4" />
+                              <span className="text-sm">Comment</span>
                             </button>
                             <button
                               onClick={() => handleShare(post.content)}
-                              className="flex items-center space-x-1 text-white/70 hover:text-green-400 transition-colors"
+                              className="flex items-center space-x-1 text-gray-500 hover:text-blue-600 transition-colors"
                             >
-                              <Share className="w-3 h-3" />
-                              <span className="text-xs">Share</span>
+                              <Share className="w-4 h-4" />
+                              <span className="text-sm">Share</span>
                             </button>
+                          </div>
+                          <div className="text-xs text-gray-500">
+                            {(post.likes || 0) + (isLiked ? 1 : 0)} likes • {post.comments || 0} comments
                           </div>
                         </div>
                       </div>

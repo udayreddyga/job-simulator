@@ -95,124 +95,120 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
   };
 
   return (
-    <div className="mx-3 mb-3">
-      <div className="bg-white/10 backdrop-blur-lg rounded-xl p-3 border border-white/20">
-        <div className="flex items-start space-x-3">
-          {/* Company Logo */}
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-pink-500 flex items-center justify-center flex-shrink-0">
-            {job.companyLogoUrl ? (
-              <img
-                src={job.companyLogoUrl}
-                alt={`${job.company} logo`}
-                className="w-10 h-10 rounded-xl object-cover"
-              />
-            ) : (
-              <Building className="w-5 h-5 text-white" />
-            )}
-          </div>
-
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between mb-2">
-              <div className="min-w-0 flex-1">
-                <h4 className="font-bold text-white text-sm">{job.company || 'Company'}</h4>
-                <div className="flex items-center space-x-1 text-xs text-cyan-200">
-                  <Clock className="w-2.5 h-2.5" />
-                  <span>{getTimeAgo(job.createdAt || new Date().toISOString())}</span>
-                </div>
-              </div>
-              <div className="flex items-center space-x-1">
-                {job.paymentVerified && (
-                  <span className="bg-green-500 text-white px-1.5 py-0.5 rounded-full text-xs">
-                    ✓
-                  </span>
-                )}
-                <span className="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-2 py-0.5 rounded-full text-xs">
-                  HIRING
-                </span>
-              </div>
+    <div className="mx-4 mb-4">
+      <div className="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <div className="p-4">
+          <div className="flex items-start space-x-3">
+            {/* Company Logo */}
+            <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0 border">
+              {job.companyLogoUrl ? (
+                <img
+                  src={job.companyLogoUrl}
+                  alt={`${job.company} logo`}
+                  className="w-12 h-12 rounded-lg object-cover"
+                />
+              ) : (
+                <Building className="w-6 h-6 text-gray-400" />
+              )}
             </div>
 
-            <div className="mb-2">
-              <h3 className="font-bold text-white text-sm mb-1">{job.title}</h3>
-              <p className="text-white/80 text-xs leading-relaxed mb-2 line-clamp-2">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-start justify-between mb-2">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-gray-900 text-base mb-1">{job.title}</h3>
+                  <h4 className="text-sm text-gray-600 mb-1">{job.company || 'Company'}</h4>
+                  <div className="flex items-center space-x-1 text-xs text-gray-500">
+                    <Clock className="w-3 h-3" />
+                    <span>{getTimeAgo(job.createdAt || new Date().toISOString())}</span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2 ml-2">
+                  {job.paymentVerified && (
+                    <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">
+                      ✓ Verified
+                    </span>
+                  )}
+                  <Button
+                    onClick={toggleBookmark}
+                    variant="ghost"
+                    size="sm"
+                    className="p-1"
+                  >
+                    <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current text-blue-600' : 'text-gray-400'}`} />
+                  </Button>
+                </div>
+              </div>
+
+              <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                 {job.description}
               </p>
 
+              {/* Job Details */}
+              <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
+                {job.location && (
+                  <div className="flex items-center">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    <span>{job.location}</span>
+                  </div>
+                )}
+                {job.budget && (
+                  <div className="flex items-center">
+                    <DollarSign className="w-4 h-4 mr-1" />
+                    <span>{formatSalary(job.budget)}</span>
+                  </div>
+                )}
+              </div>
+
               {/* Skills */}
               {job.skills && job.skills.length > 0 && (
-                <div className="flex flex-wrap gap-1 mb-2">
+                <div className="flex flex-wrap gap-1 mb-4">
                   {job.skills.slice(0, 3).map((skill, index) => (
-                    <span key={index} className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-2 py-0.5 rounded-full text-xs">
+                    <span key={index} className="bg-blue-50 text-blue-700 px-2 py-1 rounded-full text-xs border border-blue-200">
                       {skill}
                     </span>
                   ))}
                   {job.skills.length > 3 && (
-                    <span className="bg-white/20 text-white px-2 py-0.5 rounded-full text-xs">
-                      +{job.skills.length - 3}
+                    <span className="text-gray-500 text-xs">
+                      +{job.skills.length - 3} more
                     </span>
                   )}
                 </div>
               )}
 
-              {/* Job Details */}
-              <div className="flex items-center justify-between pt-2 border-t border-white/20">
-                <div className="flex items-center space-x-2 text-xs text-cyan-200">
-                  {job.budget && (
-                    <div className="flex items-center">
-                      <DollarSign className="w-3 h-3 mr-0.5" />
-                      <span className="font-semibold">{formatSalary(job.budget)}</span>
-                    </div>
-                  )}
-                  {job.location && (
-                    <div className="flex items-center">
-                      <MapPin className="w-3 h-3 mr-0.5" />
-                      <span>{job.location}</span>
-                    </div>
-                  )}
-                </div>
-                
-                <div className="flex items-center space-x-2">
-                  <Button
-                    onClick={() => applyMutation.mutate()}
-                    disabled={applyMutation.isPending}
-                    className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-3 py-1 rounded-lg text-xs font-bold"
-                  >
-                    {applyMutation.isPending ? 'Applying...' : 'Apply'}
-                  </Button>
-                  <Button
-                    onClick={toggleBookmark}
-                    className="bg-white/20 hover:bg-white/30 text-white rounded-lg p-1"
-                  >
-                    <Bookmark className={`w-3 h-3 ${isBookmarked ? 'fill-current text-yellow-400' : ''}`} />
-                  </Button>
-                </div>
-              </div>
+              {/* Actions */}
+              <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+                <Button
+                  onClick={() => applyMutation.mutate()}
+                  disabled={applyMutation.isPending}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium"
+                >
+                  {applyMutation.isPending ? 'Applying...' : 'Apply Now'}
+                </Button>
 
-              {/* Social Actions (for feed view) */}
-              {showSocialActions && (
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/20">
+                {/* Social Actions (for feed view) */}
+                {showSocialActions && (
                   <div className="flex items-center space-x-4">
                     <button 
                       onClick={handleLike}
-                      className="flex items-center space-x-1 text-white/70 hover:text-pink-400 transition-colors"
+                      className="flex items-center space-x-1 text-gray-500 hover:text-blue-600 transition-colors"
                     >
-                      <Heart className="w-3 h-3" />
-                      <span className="text-xs">{likes}</span>
+                      <Heart className="w-4 h-4" />
+                      <span className="text-sm">{likes}</span>
                     </button>
-                    <button className="flex items-center space-x-1 text-white/70 hover:text-cyan-400 transition-colors">
-                      <MessageCircle className="w-3 h-3" />
-                      <span className="text-xs">{comments}</span>
+                    <button className="flex items-center space-x-1 text-gray-500 hover:text-blue-600 transition-colors">
+                      <MessageCircle className="w-4 h-4" />
+                      <span className="text-sm">{comments}</span>
                     </button>
                     <button 
                       onClick={handleShare}
-                      className="flex items-center space-x-1 text-white/70 hover:text-green-400 transition-colors"
+                      className="flex items-center space-x-1 text-gray-500 hover:text-blue-600 transition-colors"
                     >
-                      <Share className="w-3 h-3" />
-                      <span className="text-xs">Share</span>
+                      <Share className="w-4 h-4" />
+                      <span className="text-sm">Share</span>
                     </button>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>

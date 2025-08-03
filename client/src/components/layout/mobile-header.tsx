@@ -18,51 +18,48 @@ export default function MobileHeader({ unreadNotifications = 0, onShowWallet }: 
   };
 
   return (
-    <header className="bg-black/20 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
-      <div className="px-3 py-2">
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+      <div className="px-4 py-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
               <LinkIcon className="text-white w-4 h-4" />
             </div>
-            <div>
-              <h1 className="text-sm font-bold text-white">JobChain</h1>
-              <p className="text-cyan-200 text-xs">Web3</p>
-            </div>
+            <h1 className="text-lg font-bold text-gray-900">JobChain</h1>
           </div>
-          <div className="flex items-center space-x-1">
-            {/* Wallet Connection Status */}
-            <Button
-              onClick={handleWalletClick}
-              className={`flex items-center space-x-1 px-2 py-1 rounded-lg text-xs font-bold ${
-                isConnected 
-                  ? 'bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white' 
-                  : 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white'
-              }`}
-              size="sm"
-            >
-              <Wallet className="w-3 h-3" />
-              <span>
-                {isConnected 
-                  ? `${address?.slice(0, 4)}...` 
-                  : 'Connect'
-                }
-              </span>
-            </Button>
-            
+          <div className="flex items-center space-x-3">
+            {/* Notifications */}
             <Button 
-              className="relative p-1.5 bg-white/10 rounded-lg hover:bg-white/20"
+              variant="ghost"
+              size="icon"
+              className="relative hover:bg-gray-100"
               onClick={() => {
-                // TODO: Navigate to notifications page when implemented
                 console.log('Notifications clicked');
               }}
             >
-              <Bell className="w-4 h-4 text-white" />
+              <Bell className="w-5 h-5 text-gray-600" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-gradient-to-r from-pink-500 to-red-500 rounded-full text-xs text-white flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs text-white flex items-center justify-center">
                   {unreadNotifications > 9 ? '9+' : unreadNotifications}
                 </span>
               )}
+            </Button>
+            
+            {/* Wallet Connection */}
+            <Button
+              onClick={handleWalletClick}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium ${
+                isConnected 
+                  ? 'bg-green-100 text-green-800 hover:bg-green-200' 
+                  : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
+              size="sm"
+            >
+              <Wallet className="w-4 h-4 mr-1" />
+              {isConnected 
+                ? `${address?.slice(0, 6)}...` 
+                : 'Connect'
+              }
             </Button>
           </div>
         </div>
