@@ -1,0 +1,42 @@
+Of course. Here is an explanation of the RizeOS Core Team Intern Assessment.
+
+This document outlines an assessment for a Core Team Internship at RizeOS. The task is to build a minimal full-stack web application that functions as a Job & Networking Portal, drawing inspiration from platforms like LinkedIn and Upwork.
+
+
+
+The project requires the integration of user profiles, job listings, a social feed, AI-powered features, and Web3 blockchain payment integration. The goal is to evaluate a candidate's skills in full-stack development, Web3, AI, and product strategy.
+
+
+Project Breakdown
+The assessment is divided into two main tasks: product development and go-to-market strategy.
+
+Task 1: Full-Stack Product Development
+This task involves building the core application with the following modules:
+
+
+Authentication & Profile Management: Users should be able to register, log in, and create a profile with their name, bio, LinkedIn URL, skills (either entered manually or extracted by AI), and a public crypto wallet address.
+
+
+
+
+Job Postings & Feed: Authenticated users can post jobs with details like title, description, skills, and budget. They can also view a feed of job listings and other user posts, with options to filter the content.
+
+
+
+Blockchain Payment Integration: Before a user can post a job, they must connect their MetaMask or Phantom wallet and pay a platform fee (e.g., 0.001 ETH/MATIC or 0.01 SOL) to a designated admin wallet. The application should confirm the transaction on the blockchain before allowing the job post to be submitted.
+
+
+
+AI Enhancements: Candidates are required to implement one or more AI-powered features, such as:
+
+
+Job Applicant Matching: An NLP model to score how well a candidate's profile matches a job description.
+
+
+Resume Skill Extraction: A feature to parse a resume or bio to automatically identify and list top skills.
+
+
+Smart Suggestions: Recommending jobs or connections based on a user's profile.
+
+Candidates have flexibility in their choice of technology from a provided list that includes React.js for the frontend, Node.js for the backend, MongoDB or PostgreSQL for the database, and a choice of Solana, Ethereum, or Polygon for the blockchain integration.
+all the quick action button should be work remove replit envinorment i want to deploy through the render i want like a mobile not widely
