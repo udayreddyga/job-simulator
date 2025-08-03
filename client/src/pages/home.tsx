@@ -23,47 +23,58 @@ export default function Home() {
   const unreadCount = Array.isArray(notifications) ? notifications.filter((n: any) => !n.isRead).length : 0;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-gray-50">
       <MobileHeader 
         unreadNotifications={unreadCount}
         onShowWallet={() => setShowWalletModal(true)}
       />
       
-      <main className="pb-20">
-        {/* Executive Dashboard Hero */}
-        <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-pink-900 text-white">
-          <div className="px-6 py-8">
-            <div className="text-center mb-6">
-              <h1 className="text-2xl font-light mb-2">Professional Network</h1>
-              <p className="text-indigo-200 text-sm">Web3-Powered Career Platform</p>
+      <main className="pb-20 max-w-md mx-auto">
+        {/* Welcome Banner */}
+        <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white mx-4 mt-4 rounded-2xl p-6 shadow-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-lg font-semibold">Welcome back, Uday! 👋</h2>
+              <p className="text-purple-100 text-sm">Ready to explore new opportunities today?</p>
             </div>
-            
-            {/* Executive Stats */}
-            <div className="grid grid-cols-3 gap-4 mb-6">
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
-                <div className="text-xl font-light text-white">245+</div>
-                <div className="text-xs text-indigo-200">Network</div>
-              </div>
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
-                <div className="text-xl font-light text-white">12</div>
-                <div className="text-xs text-indigo-200">Opportunities</div>
-              </div>
-              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
-                <div className="text-xl font-light text-white">98%</div>
-                <div className="text-xs text-indigo-200">Match Rate</div>
-              </div>
-            </div>
-            
-            {/* Professional Search */}
-            <div className="relative">
-              <input 
-                type="text" 
-                placeholder="Search opportunities, professionals, companies..."
-                className="w-full pl-12 pr-4 py-3 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-white/50"
-              />
-              <svg className="w-5 h-5 absolute left-4 top-4 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            <div className="bg-white/20 rounded-full p-2">
+              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
+            </div>
+          </div>
+          
+          {/* Quick Stats */}
+          <div className="grid grid-cols-3 gap-3">
+            <div className="text-center">
+              <div className="text-xl font-bold">0</div>
+              <div className="text-xs text-purple-200">Job Posted</div>
+            </div>
+            <div className="text-center">
+              <div className="text-xl font-bold">0</div>
+              <div className="text-xs text-purple-200">Applications</div>
+            </div>
+            <div className="text-center">
+              <div className="text-xl font-bold">5</div>
+              <div className="text-xs text-purple-200">Connections</div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Quick Actions */}
+        <div className="px-4 mt-6">
+          <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-900 mb-3">Quick Actions</h3>
+            <div className="space-y-3">
+              <button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl p-3 font-medium shadow-sm">
+                📝 Post a Job
+              </button>
+              <button className="w-full bg-gray-100 text-gray-700 rounded-xl p-3 font-medium">
+                👥 Find People
+              </button>
+              <button className="w-full bg-gray-100 text-gray-700 rounded-xl p-3 font-medium">
+                📊 Skill Analysis
+              </button>
             </div>
           </div>
         </div>

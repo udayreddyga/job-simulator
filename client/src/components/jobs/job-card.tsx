@@ -95,119 +95,116 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
   };
 
   return (
-    <div className="mx-6 mb-6">
-      <div className="bg-white rounded-2xl shadow-xl border border-slate-200 hover:shadow-2xl transition-all duration-300 overflow-hidden">
-        <div className="p-6">
-          <div className="flex items-start space-x-4">
-            {/* Executive Company Logo */}
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center flex-shrink-0 border-2 border-slate-200 shadow-lg">
+    <div className="mx-4 mb-4">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+        <div className="p-4">
+          <div className="flex items-start space-x-3">
+            {/* Company Logo */}
+            <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
               {job.companyLogoUrl ? (
                 <img
                   src={job.companyLogoUrl}
                   alt={`${job.company} logo`}
-                  className="w-16 h-16 rounded-2xl object-cover"
+                  className="w-12 h-12 rounded-lg object-cover"
                 />
               ) : (
-                <Building className="w-8 h-8 text-slate-500" />
+                <Building className="w-6 h-6 text-gray-400" />
               )}
             </div>
 
             <div className="flex-1 min-w-0">
-              <div className="flex items-start justify-between mb-3">
+              <div className="flex items-start justify-between mb-2">
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-semibold text-slate-800 mb-1">{job.title}</h3>
-                  <h4 className="text-slate-600 mb-2 font-medium">{job.company || 'Executive Firm'}</h4>
-                  <div className="flex items-center space-x-2 text-sm text-slate-500">
-                    <Clock className="w-4 h-4" />
+                  <h3 className="font-semibold text-gray-900 mb-1">{job.title}</h3>
+                  <h4 className="text-gray-600 text-sm mb-1">{job.company || 'Company'}</h4>
+                  <div className="flex items-center space-x-1 text-xs text-gray-500">
+                    <Clock className="w-3 h-3" />
                     <span>{getTimeAgo(job.createdAt || new Date().toISOString())}</span>
                   </div>
                 </div>
-                <div className="flex items-center space-x-3 ml-4">
+                <div className="flex items-center space-x-2">
                   {job.paymentVerified && (
-                    <span className="bg-gradient-to-r from-emerald-100 to-green-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-200">
-                      ✓ Premium Verified
+                    <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
+                      ✓ Verified
                     </span>
                   )}
                   <Button
                     onClick={toggleBookmark}
-                    className="p-2 rounded-xl hover:bg-slate-100 transition-colors"
                     variant="ghost"
                     size="sm"
+                    className="p-1"
                   >
-                    <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current text-indigo-600' : 'text-slate-400'}`} />
+                    <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current text-purple-600' : 'text-gray-400'}`} />
                   </Button>
                 </div>
               </div>
 
-              <p className="text-slate-600 leading-relaxed mb-4">
+              <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                 {job.description}
               </p>
 
-              {/* Executive Job Details */}
-              <div className="grid grid-cols-2 gap-4 mb-4 p-4 bg-slate-50 rounded-xl">
+              {/* Job Details */}
+              <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
                 {job.location && (
-                  <div className="flex items-center space-x-2">
-                    <MapPin className="w-4 h-4 text-slate-400" />
-                    <span className="text-sm text-slate-600 font-medium">{job.location}</span>
+                  <div className="flex items-center">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    <span>{job.location}</span>
                   </div>
                 )}
                 {job.budget && (
-                  <div className="flex items-center space-x-2">
-                    <DollarSign className="w-4 h-4 text-slate-400" />
-                    <span className="text-sm text-slate-600 font-semibold">{formatSalary(job.budget)}</span>
+                  <div className="flex items-center">
+                    <DollarSign className="w-4 h-4 mr-1" />
+                    <span>{formatSalary(job.budget)}</span>
                   </div>
                 )}
               </div>
 
-              {/* Executive Skills Requirements */}
+              {/* Skills */}
               {job.skills && job.skills.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="text-sm font-semibold text-slate-700 mb-3">Key Competencies Required</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {job.skills.slice(0, 4).map((skill, index) => (
-                      <span key={index} className="bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 px-3 py-1.5 rounded-lg text-sm border border-indigo-200 font-medium">
-                        {skill}
-                      </span>
-                    ))}
-                    {job.skills.length > 4 && (
-                      <span className="text-slate-500 text-sm font-medium bg-slate-100 px-3 py-1.5 rounded-lg">
-                        +{job.skills.length - 4} more
-                      </span>
-                    )}
-                  </div>
+                <div className="flex flex-wrap gap-1 mb-4">
+                  {job.skills.slice(0, 3).map((skill, index) => (
+                    <span key={index} className="bg-purple-50 text-purple-700 px-2 py-1 rounded-full text-xs border border-purple-200">
+                      {skill}
+                    </span>
+                  ))}
+                  {job.skills.length > 3 && (
+                    <span className="text-gray-500 text-xs">
+                      +{job.skills.length - 3} more
+                    </span>
+                  )}
                 </div>
               )}
 
-              {/* Executive Actions */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+              {/* Actions */}
+              <div className="flex items-center justify-between pt-3 border-t border-gray-200">
                 <Button
                   onClick={() => applyMutation.mutate()}
                   disabled={applyMutation.isPending}
-                  className="bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-200"
+                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-4 py-2 rounded-lg font-medium"
                 >
-                  {applyMutation.isPending ? 'Submitting Application...' : 'Submit Application'}
+                  {applyMutation.isPending ? 'Applying...' : 'Apply Now'}
                 </Button>
 
-                {/* Executive Social Actions (for feed view) */}
+                {/* Social Actions (for feed view) */}
                 {showSocialActions && (
-                  <div className="flex items-center space-x-6">
+                  <div className="flex items-center space-x-4">
                     <button 
                       onClick={handleLike}
-                      className="flex items-center space-x-2 text-slate-500 hover:text-indigo-600 transition-colors"
+                      className="flex items-center space-x-1 text-gray-500 hover:text-purple-600 transition-colors"
                     >
-                      <Heart className="w-5 h-5" />
-                      <span className="font-medium">{likes}</span>
+                      <Heart className="w-4 h-4" />
+                      <span className="text-sm">{likes}</span>
                     </button>
-                    <button className="flex items-center space-x-2 text-slate-500 hover:text-indigo-600 transition-colors">
-                      <MessageCircle className="w-5 h-5" />
-                      <span className="font-medium">{comments}</span>
+                    <button className="flex items-center space-x-1 text-gray-500 hover:text-purple-600 transition-colors">
+                      <MessageCircle className="w-4 h-4" />
+                      <span className="text-sm">{comments}</span>
                     </button>
                     <button 
                       onClick={handleShare}
-                      className="flex items-center space-x-2 text-slate-500 hover:text-indigo-600 transition-colors"
+                      className="flex items-center space-x-1 text-gray-500 hover:text-purple-600 transition-colors"
                     >
-                      <Share className="w-5 h-5" />
-                      <span className="font-medium">Share</span>
+                      <Share className="w-4 h-4" />
+                      <span className="text-sm">Share</span>
                     </button>
                   </div>
                 )}
