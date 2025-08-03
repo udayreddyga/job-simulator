@@ -77,49 +77,49 @@ export default function AIJobMatching() {
   }
 
   return (
-    <section className="mx-6 mt-6">
-      <div className="bg-gradient-to-r from-purple-600 via-pink-600 to-red-500 rounded-2xl p-5 shadow-2xl">
-        <div className="flex items-center justify-between mb-4">
+    <section className="mx-3 mt-3">
+      <div className="bg-gradient-to-r from-purple-600 to-pink-500 rounded-xl p-3">
+        <div className="flex items-center justify-between mb-2">
           <div>
-            <h3 className="font-bold text-xl text-white">AI Matching</h3>
-            <p className="text-pink-100 text-sm">Powered by advanced algorithms</p>
+            <h3 className="font-bold text-sm text-white">AI Matching</h3>
+            <p className="text-pink-100 text-xs">Smart recommendations</p>
           </div>
-          <div className="bg-white/20 p-3 rounded-xl">
-            <Bot className="w-8 h-8 text-white" />
+          <div className="bg-white/20 p-1.5 rounded-lg">
+            <Bot className="w-4 h-4 text-white" />
           </div>
         </div>
         
-        <div className="bg-black/20 backdrop-blur-sm rounded-xl p-4 mb-4">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-white font-medium">Profile Strength</span>
-            <span className="text-2xl font-bold text-white">{profileScore}%</span>
+        <div className="bg-black/20 rounded-lg p-2 mb-2">
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-white text-xs">Profile Score</span>
+            <span className="text-sm font-bold text-white">{profileScore}%</span>
           </div>
-          <div className="w-full bg-white/20 rounded-full h-2 mb-3">
+          <div className="w-full bg-white/20 rounded-full h-1.5 mb-1">
             <div 
-              className="bg-gradient-to-r from-cyan-400 to-green-400 h-2 rounded-full transition-all duration-500" 
+              className="bg-gradient-to-r from-cyan-400 to-green-400 h-1.5 rounded-full transition-all duration-500" 
               style={{ width: `${profileScore}%` }}
             ></div>
           </div>
-          <div className="flex items-center text-pink-100 text-sm">
-            <TrendingUp className="w-4 h-4 mr-2" />
-            {profileScore >= 80 ? 'Excellent match potential!' :
-             profileScore >= 60 ? 'Add skills to improve matches' :
-             'Complete profile for better results'}
+          <div className="flex items-center text-pink-100 text-xs">
+            <TrendingUp className="w-3 h-3 mr-1" />
+            {profileScore >= 80 ? 'Excellent!' :
+             profileScore >= 60 ? 'Add skills' :
+             'Complete profile'}
           </div>
         </div>
           
         <Button
           onClick={findMatches}
           disabled={isLoading}
-          className="w-full bg-white text-purple-600 font-bold py-3 rounded-xl text-sm hover:bg-gray-100 shadow-lg"
+          className="w-full bg-white text-purple-600 font-bold py-2 rounded-lg text-xs hover:bg-gray-100"
         >
           {isLoading ? (
             <div className="flex items-center justify-center">
-              <div className="w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full animate-spin mr-2"></div>
-              Finding Perfect Matches...
+              <div className="w-3 h-3 border-2 border-purple-600 border-t-transparent rounded-full animate-spin mr-1"></div>
+              Finding...
             </div>
           ) : (
-            'Discover My Matches'
+            'Find Matches'
           )}
         </Button>
       </div>
