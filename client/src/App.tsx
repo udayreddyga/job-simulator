@@ -10,6 +10,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { validateLoginForm, validateRegisterForm, type LoginData, type RegisterData } from "@/lib/auth";
 import Home from "@/pages/home";
+import AIInsights from "@/pages/ai-insights";
 import Profile from "@/pages/profile";
 import Search from "@/pages/search";
 import Messages from "@/pages/messages";
@@ -232,6 +233,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/ai-insights" component={AIInsights} />
       <Route path="/profile" component={Profile} />
       <Route path="/search" component={Search} />
       <Route path="/messages" component={Messages} />
