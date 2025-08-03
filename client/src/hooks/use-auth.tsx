@@ -29,8 +29,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchUser = async () => {
     try {
-      const response = await apiRequest('GET', '/api/auth/user');
-      const userData = await response.json();
+      const userData = await apiRequest('/api/user');
       setUser(userData);
     } catch (error) {
       console.error('Failed to fetch user:', error);
@@ -42,11 +41,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (username: string, password: string) => {
     try {
-      const response = await apiRequest('POST', '/api/auth/login', { username, password });
-      const { user: userData, token } = await response.json();
+      const data = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+      });
       
-      localStorage.setItem('auth_token', token);
-      setUser(userData);
+      localStorage.setItem('auth_token', data.token);
+      setUser(data.user);
     } catch (error) {
       throw error;
     }
@@ -54,11 +55,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = async (userData: any) => {
     try {
-      const response = await apiRequest('POST', '/api/auth/register', userData);
-      const { user: newUser, token } = await response.json();
+      const data = await apiRequest('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify(userData),
+      });
       
-      localStorage.setItem('auth_token', token);
-      setUser(newUser);
+      localStorage.setItem('auth_token', data.token);
+      setUser(data.user);
     } catch (error) {
       throw error;
     }
@@ -71,8 +74,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const updateUser = async (userData: Partial<User>) => {
     try {
-      const response = await apiRequest('PUT', '/api/users/profile', userData);
-      const updatedUser = await response.json();
+      const updatedUser = await apiRequest('/api/users/profile', {
+        method: 'PUT',
+        body: JSON.stringify(userData),
+      });
       setUser(updatedUser);
     } catch (error) {
       throw error;
