@@ -32,26 +32,21 @@ export default function Home() {
       <main className="pb-20">
         <UserProfileCard />
         
-        {/* Welcome Banner for Demo */}
-        <div className="mx-4 mt-4 p-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl text-white">
-          <h2 className="text-xl font-bold mb-2">Welcome to JobChain! 🚀</h2>
-          <p className="text-blue-100 text-sm">
-            Connect with professionals, discover opportunities, and showcase your skills in the Web3 ecosystem.
-          </p>
-          <div className="mt-4 grid grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-lg font-bold">245+</div>
-              <div className="text-xs text-blue-100">Connections</div>
-            </div>
-            <div>
-              <div className="text-lg font-bold">12</div>
-              <div className="text-xs text-blue-100">Active Jobs</div>
-            </div>
-            <div>
-              <div className="text-lg font-bold">20</div>
-              <div className="text-xs text-blue-100">Mutual Friends</div>
-            </div>
+        {/* Compact Welcome Cards */}
+        <div className="mx-4 mt-4 grid grid-cols-2 gap-3">
+          <div className="p-4 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg text-white">
+            <div className="text-2xl font-bold">245+</div>
+            <div className="text-xs text-blue-100">Professional Connections</div>
           </div>
+          <div className="p-4 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg text-white">
+            <div className="text-2xl font-bold">12</div>
+            <div className="text-xs text-purple-100">Active Opportunities</div>
+          </div>
+        </div>
+        
+        <div className="mx-4 mt-3 p-4 bg-white rounded-lg shadow-sm border">
+          <h3 className="font-semibold text-gray-900 mb-1">Welcome to JobChain</h3>
+          <p className="text-gray-600 text-sm">Connect with Web3 professionals and discover blockchain opportunities</p>
         </div>
 
         <AIJobMatching />

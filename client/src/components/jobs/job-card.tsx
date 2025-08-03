@@ -22,10 +22,13 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
 
   const applyMutation = useMutation({
     mutationFn: async () => {
-      const response = await apiRequest('POST', `/api/jobs/${job.id}/apply`, {
-        coverLetter: "I'm interested in this position and believe I'm a great fit."
+      const response = await apiRequest(`/api/jobs/${job.id}/apply`, {
+        method: 'POST',
+        body: JSON.stringify({
+          coverLetter: "I'm interested in this position and believe I'm a great fit."
+        }),
       });
-      return response.json();
+      return response;
     },
     onSuccess: () => {
       toast({
@@ -92,16 +95,16 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
   };
 
   return (
-    <Card className="bg-white border border-gray-200">
-      <CardContent className="p-4">
+    <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+      <CardContent className="p-3">
         <div className="flex items-start space-x-3">
           {/* Company Logo */}
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
             {job.companyLogoUrl ? (
               <img
                 src={job.companyLogoUrl}
                 alt={`${job.company} logo`}
-                className="w-10 h-10 rounded-full object-cover"
+                className="w-8 h-8 rounded-lg object-cover"
               />
             ) : (
               <Building className="w-5 h-5 text-white" />

@@ -78,46 +78,44 @@ export default function AIJobMatching() {
 
   return (
     <section className="mx-4 mt-4">
-      <Card className="bg-gradient-to-r from-accent to-blue-600 text-white">
+      <Card className="bg-gradient-to-r from-accent to-blue-600 text-white shadow-sm">
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h3 className="font-semibold">AI Job Matching</h3>
-              <p className="text-xs opacity-90">Find perfect opportunities</p>
+              <h3 className="font-semibold text-base">AI Job Matching</h3>
+              <p className="text-xs opacity-90">Discover perfect opportunities</p>
             </div>
-            <Bot className="text-2xl opacity-80" />
+            <Bot className="w-6 h-6 opacity-80" />
           </div>
           
-          <div className="space-y-3">
-            <div className="bg-white bg-opacity-20 rounded-lg p-3">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm">Profile Match Score</span>
-                <span className="font-bold">{profileScore}%</span>
-              </div>
-              <Progress value={profileScore} className="h-2 mb-2" />
-              <div className="text-xs opacity-90 flex items-center">
-                <TrendingUp className="w-3 h-3 mr-1" />
-                {profileScore >= 80 ? 'Excellent profile completeness!' :
-                 profileScore >= 60 ? 'Good profile, add more skills to improve' :
-                 'Complete your profile for better matches'}
-              </div>
+          <div className="bg-white bg-opacity-20 rounded-lg p-3 mb-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm">Profile Strength</span>
+              <span className="font-bold">{profileScore}%</span>
             </div>
-            
-            <Button
-              onClick={findMatches}
-              disabled={isLoading}
-              className="w-full bg-white text-accent font-medium py-2 rounded-lg text-sm hover:bg-gray-100"
-            >
-              {isLoading ? (
-                <div className="flex items-center justify-center">
-                  <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin mr-2"></div>
-                  Finding Matches...
-                </div>
-              ) : (
-                'Find My Matches'
-              )}
-            </Button>
+            <Progress value={profileScore} className="h-1.5 mb-2" />
+            <div className="text-xs opacity-90 flex items-center">
+              <TrendingUp className="w-3 h-3 mr-1" />
+              {profileScore >= 80 ? 'Excellent match potential!' :
+               profileScore >= 60 ? 'Add skills to improve matches' :
+               'Complete profile for better results'}
+            </div>
           </div>
+            
+          <Button
+            onClick={findMatches}
+            disabled={isLoading}
+            className="w-full bg-white text-accent font-medium py-2 rounded-lg text-sm hover:bg-gray-100"
+          >
+            {isLoading ? (
+              <div className="flex items-center justify-center">
+                <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin mr-2"></div>
+                Finding Matches...
+              </div>
+            ) : (
+              'Find My Matches'
+            )}
+          </Button>
         </CardContent>
       </Card>
     </section>

@@ -72,37 +72,38 @@ export default function UserProfileCard() {
   }
 
   return (
-    <section className="bg-white border-b border-gray-200">
-      <div className="px-4 py-6">
-        <div className="flex items-center space-x-4">
-          <img
-            src={user.profileImageUrl || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=0A66C2&color=fff`}
-            alt="User profile"
-            className="w-16 h-16 rounded-full object-cover border-2 border-gray-200"
-          />
-          <div className="flex-1">
-            <h2 className="text-lg font-semibold text-gray-900">
-              {user.firstName} {user.lastName}
-            </h2>
-            <p className="text-sm text-gray-600">{user.title || 'Professional'}</p>
-            {user.location && (
-              <div className="flex items-center space-x-2 mt-1">
-                <span className="inline-block w-2 h-2 bg-secondary rounded-full"></span>
-                <span className="text-xs text-gray-500">{user.location}</span>
-              </div>
-            )}
+    <section className="mx-4 mt-4">
+      <Card className="shadow-sm">
+        <CardContent className="p-4">
+          <div className="flex items-center space-x-3">
+            <img
+              src={user.profileImageUrl || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=0A66C2&color=fff`}
+              alt="User profile"
+              className="w-12 h-12 rounded-full object-cover"
+            />
+            <div className="flex-1 min-w-0">
+              <h2 className="font-semibold text-gray-900 truncate">
+                {user.firstName} {user.lastName}
+              </h2>
+              <p className="text-sm text-gray-600 truncate">{user.title || 'Professional'}</p>
+              {user.location && (
+                <div className="flex items-center space-x-1 mt-1">
+                  <MapPin className="w-3 h-3 text-gray-400" />
+                  <span className="text-xs text-gray-500 truncate">{user.location}</span>
+                </div>
+              )}
+            </div>
+            <Button variant="ghost" size="sm">
+              <Edit className="w-4 h-4" />
+            </Button>
           </div>
-          <Button variant="ghost" size="icon">
-            <Edit className="w-4 h-4" />
-          </Button>
-        </div>
-        
-        {/* Skills Section */}
-        <div className="mt-4">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium text-gray-700">Skills</h3>
-            <Button
-              variant="ghost"
+          
+          {/* Skills Section */}
+          <div className="mt-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium text-gray-700">Skills</h3>
+              <Button
+                variant="ghost"
               size="sm"
               onClick={() => extractSkillsMutation.mutate()}
               disabled={extractSkillsMutation.isPending}
@@ -147,7 +148,8 @@ export default function UserProfileCard() {
             </div>
           </div>
         )}
-      </div>
+        </CardContent>
+      </Card>
     </section>
   );
 }
