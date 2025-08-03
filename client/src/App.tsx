@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { validateLoginForm, validateRegisterForm, type LoginData, type RegisterData } from "@/lib/auth";
 import Home from "@/pages/home";
 import AIInsights from "@/pages/ai-insights";
+import Jobs from "@/pages/jobs";
 import Profile from "@/pages/profile";
 import Search from "@/pages/search";
 import Messages from "@/pages/messages";
@@ -234,6 +235,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/ai-insights" component={AIInsights} />
+      <Route path="/jobs" component={Jobs} />
       <Route path="/profile" component={Profile} />
       <Route path="/search" component={Search} />
       <Route path="/messages" component={Messages} />
