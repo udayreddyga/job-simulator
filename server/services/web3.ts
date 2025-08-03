@@ -25,8 +25,11 @@ export class Web3Service {
     const defaultWallet = "0x742d35Cc6536C0532925a3b8D0b4E7C6a77365d9";
     const adminWalletRaw = process.env.ADMIN_WALLET_ADDRESS || defaultWallet;
     
-    // Convert to proper checksum format
+    // Convert to proper checksum format - ensure we have a valid address
     try {
+      if (!adminWalletRaw || adminWalletRaw === 'undefined' || adminWalletRaw.length < 10) {
+        throw new Error('Invalid admin wallet address format');
+      }
       this.adminWallet = ethers.getAddress(adminWalletRaw.toLowerCase());
     } catch (error) {
       console.warn('Invalid admin wallet address, using default:', error);
