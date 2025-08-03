@@ -44,9 +44,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Username already exists' });
       }
 
-      const existingEmail = await storage.getUserByEmail(userData.email || '');
-      if (existingEmail && userData.email) {
-        return res.status(400).json({ message: 'Email already exists' });
+      // Check email only if provided and not empty
+      if (userData.email && userData.email.trim() !== '') {
+        const existingEmail = await storage.getUserByEmail(userData.email);
+        if (existingEmail) {
+          return res.status(400).json({ message: 'Email already exists' });
+        }
       }
 
       // Hash password
@@ -55,6 +58,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser({
         ...userData,
         password: hashedPassword,
+        email: userData.email && userData.email.trim() !== '' ? userData.email : null,
       });
 
       const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });

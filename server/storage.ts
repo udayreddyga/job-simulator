@@ -90,6 +90,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
+    if (!email || email.trim() === '') return undefined;
     const [user] = await db.select().from(users).where(eq(users.email, email));
     return user;
   }
