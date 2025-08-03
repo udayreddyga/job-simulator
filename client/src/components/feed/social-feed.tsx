@@ -35,7 +35,11 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
   const [likedPosts, setLikedPosts] = useState<Set<string>>(new Set());
 
   const { data: posts, isLoading, error } = useQuery({
-    queryKey: ['/api/feed', { type: filter === 'all' ? undefined : filter === 'jobs' ? 'jobs' : 'network' }],
+    queryKey: ['/api/feed', filter],
+    queryFn: async () => {
+      const type = filter === 'all' ? '' : filter === 'jobs' ? 'jobs' : 'network';
+      return fetch(`/api/feed${type ? `?type=${type}` : ''}`).then(res => res.json());
+    },
     staleTime: 30000, // 30 seconds
   });
 
