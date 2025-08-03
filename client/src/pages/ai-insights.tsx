@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import MobileHeader from "@/components/layout/mobile-header";
-import MobileBottomNav from "@/components/layout/mobile-bottom-nav";
+import ResponsiveLayout from "@/components/layout/responsive-layout";
 import DesignSuggestionWidget from "@/components/ai/design-suggestion-widget";
 import AIJobMatching from "@/components/ai/ai-job-matching";
 import WalletConnectionModal from "@/components/web3/wallet-connection-modal";
@@ -20,13 +19,12 @@ export default function AIInsights() {
   const unreadCount = Array.isArray(notifications) ? notifications.filter((n: any) => !n.isRead).length : 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <MobileHeader 
-        unreadNotifications={unreadCount}
-        onShowWallet={() => setShowWalletModal(true)}
-      />
-      
-      <main className="pb-20 max-w-md mx-auto">
+    <ResponsiveLayout
+      currentPage="ai-hub"
+      onPostClick={() => setShowJobPostModal(true)}
+      onShowWallet={() => setShowWalletModal(true)}
+      unreadNotifications={unreadCount}
+    >
         {/* AI Hub Header */}
         <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white mx-4 mt-4 rounded-2xl p-6 shadow-lg">
           <div className="flex items-center justify-between mb-4">
@@ -104,12 +102,6 @@ export default function AIInsights() {
         {/* AI Widgets */}
         <DesignSuggestionWidget />
         <AIJobMatching />
-      </main>
-
-      <MobileBottomNav 
-        currentPage="ai-hub" 
-        onPostClick={() => setShowJobPostModal(true)}
-      />
 
       {/* Modals */}
       <JobPostModal 
@@ -121,6 +113,6 @@ export default function AIInsights() {
         open={showWalletModal}
         onOpenChange={setShowWalletModal}
       />
-    </div>
+    </ResponsiveLayout>
   );
 }

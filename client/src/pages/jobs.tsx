@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import MobileHeader from "@/components/layout/mobile-header";
-import MobileBottomNav from "@/components/layout/mobile-bottom-nav";
+import ResponsiveLayout from "@/components/layout/responsive-layout";
 import JobCard from "@/components/jobs/job-card";
 import JobPostModal from "@/components/jobs/job-post-modal";
 import WalletConnectionModal from "@/components/web3/wallet-connection-modal";
@@ -42,35 +41,29 @@ export default function Jobs() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <MobileHeader 
-          unreadNotifications={unreadCount}
-          onShowWallet={() => setShowWalletModal(true)}
-        />
-        <main className="pb-20 max-w-md mx-auto">
-          <div className="flex items-center justify-center h-64">
-            <div className="text-center">
-              <div className="w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading jobs...</p>
-            </div>
+      <ResponsiveLayout
+        currentPage="jobs"
+        onPostClick={() => setShowJobPostModal(true)}
+        onShowWallet={() => setShowWalletModal(true)}
+        unreadNotifications={unreadCount}
+      >
+        <div className="flex items-center justify-center h-64">
+          <div className="text-center">
+            <div className="w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading jobs...</p>
           </div>
-        </main>
-        <MobileBottomNav 
-          currentPage="jobs" 
-          onPostClick={() => setShowJobPostModal(true)}
-        />
-      </div>
+        </div>
+      </ResponsiveLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <MobileHeader 
-        unreadNotifications={unreadCount}
-        onShowWallet={() => setShowWalletModal(true)}
-      />
-      
-      <main className="pb-20 max-w-md mx-auto">
+    <ResponsiveLayout
+      currentPage="jobs"
+      onPostClick={() => setShowJobPostModal(true)}
+      onShowWallet={() => setShowWalletModal(true)}
+      unreadNotifications={unreadCount}
+    >
         {/* Jobs Header */}
         <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white mx-4 mt-4 rounded-2xl p-6 shadow-lg">
           <div className="flex items-center justify-between mb-4">
@@ -183,13 +176,6 @@ export default function Jobs() {
             ))
           )}
         </div>
-      </main>
-
-      <MobileBottomNav 
-        currentPage="jobs" 
-        onPostClick={() => setShowJobPostModal(true)}
-      />
-
       {/* Modals */}
       <JobPostModal 
         open={showJobPostModal}
@@ -200,6 +186,6 @@ export default function Jobs() {
         open={showWalletModal}
         onOpenChange={setShowWalletModal}
       />
-    </div>
+    </ResponsiveLayout>
   );
 }
