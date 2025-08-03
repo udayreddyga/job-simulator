@@ -48,7 +48,7 @@ If you prefer manual setup instead of using the Blueprint:
 - Configure:
   - **Name**: `jobchain-app`
   - **Environment**: `Node`
-  - **Build Command**: `npm ci && cp vite.config.production.ts vite.config.ts && npm run build`
+  - **Build Command**: `cp package.json.render package.json && npm ci && cp vite.config.production.ts vite.config.ts && npm run build`
   - **Start Command**: `npm start`
   - **Plan**: Starter ($7/month) or Free tier
 

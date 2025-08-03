@@ -3,7 +3,7 @@ services:
     name: jobchain-app
     env: node
     plan: starter
-    buildCommand: npm ci && cp vite.config.production.ts vite.config.ts && npm run build
+    buildCommand: cp package.json.render package.json && npm ci && cp vite.config.production.ts vite.config.ts && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:

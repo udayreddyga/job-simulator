@@ -115,8 +115,6 @@
     "bufferutil": "^4.0.8"
   },
   "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=9.0.0"
-  },
-  "engineStrict": true
+    "node": ">=18.0.0"
+  }
 }
