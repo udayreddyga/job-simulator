@@ -4,6 +4,7 @@ import MobileHeader from "@/components/layout/mobile-header";
 import MobileBottomNav from "@/components/layout/mobile-bottom-nav";
 import UserProfileCard from "@/components/profile/user-profile-card";
 import AIJobMatching from "@/components/ai/ai-job-matching";
+import DesignSuggestionWidget from "@/components/ai/design-suggestion-widget";
 import SocialFeed from "@/components/feed/social-feed";
 import JobPostModal from "@/components/jobs/job-post-modal";
 import WalletConnectionModal from "@/components/web3/wallet-connection-modal";
@@ -81,6 +82,7 @@ export default function Home() {
 
         <UserProfileCard />
         <AIJobMatching />
+        <DesignSuggestionWidget />
         <SocialFeed 
           filter={feedFilter}
           onFilterChange={setFeedFilter}

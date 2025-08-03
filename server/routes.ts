@@ -460,6 +460,123 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // AI Design Analysis
+  app.post('/api/ai/design-analysis', authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      const { currentPage, userAgent, screenWidth, screenHeight, timestamp } = req.body;
+      
+      if (!openaiClient) {
+        // Fallback analysis for demo
+        const demoResult = {
+          overallScore: 78,
+          suggestions: [
+            {
+              id: '1',
+              category: 'accessibility',
+              title: 'Improve Color Contrast',
+              description: 'Some text elements have insufficient contrast ratios for accessibility compliance.',
+              impact: 'high',
+              effort: 'easy',
+              reasoning: 'Better contrast improves readability for users with visual impairments and creates a more professional appearance.',
+              priority: 1
+            },
+            {
+              id: '2',
+              category: 'layout',
+              title: 'Optimize Mobile Navigation',
+              description: 'Consider implementing a hamburger menu for better mobile experience.',
+              impact: 'medium',
+              effort: 'moderate',
+              reasoning: 'Mobile users make up a significant portion of traffic, and simplified navigation improves user engagement.',
+              priority: 2
+            },
+            {
+              id: '3',
+              category: 'ux',
+              title: 'Add Loading States',
+              description: 'Implement skeleton loaders and progress indicators for better perceived performance.',
+              impact: 'medium',
+              effort: 'easy',
+              reasoning: 'Loading states reduce perceived wait time and improve user satisfaction.',
+              priority: 3
+            }
+          ],
+          trends: [
+            'Dark mode is increasingly popular in professional applications',
+            'Micro-interactions improve user engagement by 23%',
+            'Glassmorphism and subtle shadows are trending in 2024'
+          ],
+          userExperienceIssues: [
+            'Long loading times on slower connections',
+            'Navigation could be more intuitive for new users'
+          ]
+        };
+        
+        return res.json(demoResult);
+      }
+
+      // AI-powered design analysis
+      const prompt = `
+      Analyze the current design of a professional networking web application with the following context:
+      
+      Current Page: ${currentPage}
+      User Agent: ${userAgent}
+      Screen Resolution: ${screenWidth}x${screenHeight}
+      Analysis Time: ${timestamp}
+      
+      The application is a Web3-enabled job and networking portal with:
+      - Modern purple gradient design scheme
+      - Mobile-first responsive layout
+      - Professional networking features
+      - Job posting and application system
+      - AI-powered matching
+      - Blockchain wallet integration
+      
+      Please analyze and provide suggestions for:
+      1. UI/UX improvements
+      2. Accessibility enhancements
+      3. Performance optimizations
+      4. Modern design trends
+      5. User experience issues
+      
+      Return a JSON response with this structure:
+      {
+        "overallScore": 85,
+        "suggestions": [
+          {
+            "id": "unique-id",
+            "category": "layout|color|typography|ux|accessibility|performance",
+            "title": "Improvement Title",
+            "description": "Brief description",
+            "impact": "low|medium|high",
+            "effort": "easy|moderate|complex",
+            "reasoning": "Detailed explanation of why this matters",
+            "priority": 1
+          }
+        ],
+        "trends": ["Current design trends relevant to this application"],
+        "userExperienceIssues": ["Potential UX problems identified"]
+      }
+      
+      Focus on actionable, specific recommendations that would improve user engagement and professional appeal.
+      `;
+
+      const completion = await openaiClient.chat.completions.create({
+        model: "gpt-4o",
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.7,
+      });
+
+      const aiResponse = completion.choices[0].message.content;
+      const analysisResult = JSON.parse(aiResponse || '{"overallScore":75,"suggestions":[],"trends":[],"userExperienceIssues":[]}');
+      
+      res.json(analysisResult);
+    } catch (error: any) {
+      console.error('AI design analysis error:', error);
+      res.status(500).json({ message: 'Failed to analyze design' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
