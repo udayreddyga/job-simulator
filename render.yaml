@@ -2,6 +2,7 @@ services:
   - type: web
     name: jobchain-app
     env: node
+    runtime: nodejs20
     plan: starter
     buildCommand: npm install && npm run build
     startCommand: npm start

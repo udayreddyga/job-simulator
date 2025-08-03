@@ -101,8 +101,8 @@ To use a custom domain:
 ### Build Failures
 - **Error**: Cannot find Replit packages
   - **Solution**: Build command automatically uses production Vite config
-- **Error**: npm engine warnings
-  - **Solution**: Node 18+ and npm 9+ are enforced in package.json
+- **Error**: npm engine warnings for Solana packages
+  - **Solution**: Updated to Node.js 20+ in render.yaml to meet Solana package requirements
 - **Error**: Module resolution issues
   - **Solution**: All dependencies properly listed in production package.json
 
