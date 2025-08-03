@@ -72,94 +72,111 @@ export default function UserProfileCard() {
   }
 
   return (
-    <section className="px-4 mt-4">
-      <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
-        {/* Cover photo area */}
-        <div className="h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-t-lg relative">
-          <div className="absolute -bottom-8 left-4">
-            <img
-              src={user.profileImageUrl || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=0A66C2&color=fff`}
-              alt="User profile"
-              className="w-16 h-16 rounded-full object-cover border-4 border-white shadow-lg"
-            />
-          </div>
-        </div>
-        
-        <div className="pt-10 pb-4 px-4">
-          <div className="flex items-start justify-between">
+    <section className="px-6 -mt-8 relative z-10">
+      <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        {/* Executive Profile Header */}
+        <div className="relative bg-gradient-to-r from-slate-100 to-slate-200 p-6">
+          <div className="flex items-center space-x-4">
+            <div className="relative">
+              <img
+                src={user.profileImageUrl || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=334155&color=fff`}
+                alt="Executive profile"
+                className="w-20 h-20 rounded-2xl object-cover border-4 border-white shadow-lg"
+              />
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full border-3 border-white flex items-center justify-center">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+              </div>
+            </div>
             <div className="flex-1">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-slate-800 mb-1">
                 {user.firstName} {user.lastName}
               </h2>
-              <p className="text-sm text-gray-600 mt-1">{user.title || 'Professional'}</p>
+              <p className="text-slate-600 mb-2">{user.title || 'Executive Professional'}</p>
               {user.location && (
-                <div className="flex items-center space-x-1 mt-1">
-                  <MapPin className="w-4 h-4 text-gray-400" />
-                  <span className="text-sm text-gray-500">{user.location}</span>
+                <div className="flex items-center space-x-1">
+                  <MapPin className="w-4 h-4 text-slate-400" />
+                  <span className="text-sm text-slate-500">{user.location}</span>
                 </div>
               )}
             </div>
-            <Button variant="outline" size="sm" className="ml-3">
-              <Edit className="w-4 h-4 mr-1" />
-              Edit
+            <Button 
+              className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl px-4 py-2 shadow-lg"
+              size="sm"
+            >
+              <Edit className="w-4 h-4 mr-2" />
+              Edit Profile
             </Button>
           </div>
-          
-          {/* LinkedIn-style connections */}
-          <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-600">Connections</span>
-              <span className="text-blue-600 font-medium">245+ connections</span>
+        </div>
+        
+        <div className="p-6">
+          {/* Professional Metrics */}
+          <div className="grid grid-cols-2 gap-4 mb-6 p-4 bg-slate-50 rounded-xl">
+            <div className="text-center">
+              <div className="text-lg font-semibold text-slate-800">245+</div>
+              <div className="text-xs text-slate-500">Professional Network</div>
+            </div>
+            <div className="text-center">
+              <div className="text-lg font-semibold text-slate-800">98%</div>
+              <div className="text-xs text-slate-500">Profile Completeness</div>
             </div>
           </div>
-
-          {/* Skills */}
-          <div className="mt-4">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-medium text-gray-900">Skills</h3>
+          
+          {/* Executive Skills Portfolio */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-slate-800">Core Competencies</h3>
               <Button
                 onClick={() => extractSkillsMutation.mutate()}
                 disabled={extractSkillsMutation.isPending}
-                variant="outline"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl px-3 py-1 text-xs shadow-lg"
                 size="sm"
-                className="text-xs"
               >
                 <Sparkles className="w-3 h-3 mr-1" />
-                {extractSkillsMutation.isPending ? 'Extracting...' : 'AI Extract'}
+                {extractSkillsMutation.isPending ? 'Analyzing...' : 'AI Analysis'}
               </Button>
             </div>
             
-            <div className="flex flex-wrap gap-2">
+            <div className="space-y-2">
               {user.skills && user.skills.length > 0 ? (
-                user.skills.slice(0, 5).map((skill, index) => (
-                  <span key={index} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs border border-blue-200">
-                    {skill}
-                  </span>
+                user.skills.slice(0, 6).map((skill, index) => (
+                  <div key={index} className="flex items-center justify-between bg-slate-50 rounded-lg p-3 border border-slate-200">
+                    <span className="text-sm font-medium text-slate-700">{skill}</span>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-16 h-2 bg-slate-200 rounded-full">
+                        <div className="w-3/4 h-2 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full"></div>
+                      </div>
+                      <span className="text-xs text-slate-500">Expert</span>
+                    </div>
+                  </div>
                 ))
               ) : (
-                <p className="text-sm text-gray-500">Add skills to improve your profile</p>
-              )}
-              {user.skills && user.skills.length > 5 && (
-                <button className="text-blue-600 text-xs font-medium hover:underline">
-                  +{user.skills.length - 5} more
-                </button>
+                <div className="text-center py-4">
+                  <p className="text-slate-500 mb-2">Enhance your professional profile</p>
+                  <Button 
+                    onClick={() => extractSkillsMutation.mutate()}
+                    className="bg-slate-800 text-white rounded-xl px-4 py-2"
+                  >
+                    Add Skills
+                  </Button>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Wallet */}
+          {/* Web3 Credentials */}
           {user.walletAddress && (
-            <div className="mt-4 p-3 bg-gray-50 rounded-lg border">
+            <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border border-indigo-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-gray-700 mb-1">Web3 Wallet</p>
-                  <p className="text-sm font-mono text-gray-900">
-                    {user.walletAddress.slice(0, 6)}...{user.walletAddress.slice(-4)}
+                  <p className="text-sm font-semibold text-indigo-800 mb-1">Blockchain Credentials</p>
+                  <p className="text-sm font-mono text-indigo-600">
+                    {user.walletAddress.slice(0, 8)}...{user.walletAddress.slice(-6)}
                   </p>
                 </div>
                 <Button
                   onClick={copyWalletAddress}
-                  variant="outline"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl p-2 shadow-lg"
                   size="sm"
                 >
                   <Copy className="w-4 h-4" />

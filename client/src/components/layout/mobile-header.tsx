@@ -18,47 +18,50 @@ export default function MobileHeader({ unreadNotifications = 0, onShowWallet }: 
   };
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-      <div className="px-4 py-3">
+    <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-lg">
+      <div className="px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
-              <LinkIcon className="text-white w-4 h-4" />
+          <div className="flex items-center space-x-4">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+              <LinkIcon className="text-white w-5 h-5" />
             </div>
-            <h1 className="text-lg font-bold text-gray-900">JobChain</h1>
+            <div>
+              <h1 className="text-xl font-semibold text-slate-800">JobChain</h1>
+              <p className="text-xs text-slate-500">Professional Network</p>
+            </div>
           </div>
           <div className="flex items-center space-x-3">
-            {/* Notifications */}
+            {/* Executive Notifications */}
             <Button 
               variant="ghost"
               size="icon"
-              className="relative hover:bg-gray-100"
+              className="relative p-2 rounded-xl hover:bg-slate-100 transition-all duration-200"
               onClick={() => {
                 console.log('Notifications clicked');
               }}
             >
-              <Bell className="w-5 h-5 text-gray-600" />
+              <Bell className="w-5 h-5 text-slate-600" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs text-white flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-red-500 to-pink-500 rounded-full text-xs text-white flex items-center justify-center font-medium shadow-lg">
                   {unreadNotifications > 9 ? '9+' : unreadNotifications}
                 </span>
               )}
             </Button>
             
-            {/* Wallet Connection */}
+            {/* Premium Wallet Connection */}
             <Button
               onClick={handleWalletClick}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium ${
+              className={`px-4 py-2 rounded-xl text-sm font-medium shadow-lg transition-all duration-200 ${
                 isConnected 
-                  ? 'bg-green-100 text-green-800 hover:bg-green-200' 
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
+                  ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-white hover:from-emerald-600 hover:to-green-700' 
+                  : 'bg-gradient-to-r from-indigo-600 to-purple-700 text-white hover:from-indigo-700 hover:to-purple-800'
               }`}
               size="sm"
             >
-              <Wallet className="w-4 h-4 mr-1" />
+              <Wallet className="w-4 h-4 mr-2" />
               {isConnected 
                 ? `${address?.slice(0, 6)}...` 
-                : 'Connect'
+                : 'Connect Wallet'
               }
             </Button>
           </div>

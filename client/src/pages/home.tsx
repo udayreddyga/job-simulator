@@ -23,24 +23,48 @@ export default function Home() {
   const unreadCount = Array.isArray(notifications) ? notifications.filter((n: any) => !n.isRead).length : 0;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-slate-50">
       <MobileHeader 
         unreadNotifications={unreadCount}
         onShowWallet={() => setShowWalletModal(true)}
       />
       
-      <main className="pb-20 max-w-sm mx-auto">
-        {/* LinkedIn-style search bar */}
-        <div className="px-4 py-3 bg-white border-b">
-          <div className="relative">
-            <input 
-              type="text" 
-              placeholder="Search jobs, people, companies..."
-              className="w-full pl-10 pr-4 py-2 bg-gray-100 rounded-full text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            <svg className="w-4 h-4 absolute left-3 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+      <main className="pb-20">
+        {/* Executive Dashboard Hero */}
+        <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-pink-900 text-white">
+          <div className="px-6 py-8">
+            <div className="text-center mb-6">
+              <h1 className="text-2xl font-light mb-2">Professional Network</h1>
+              <p className="text-indigo-200 text-sm">Web3-Powered Career Platform</p>
+            </div>
+            
+            {/* Executive Stats */}
+            <div className="grid grid-cols-3 gap-4 mb-6">
+              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="text-xl font-light text-white">245+</div>
+                <div className="text-xs text-indigo-200">Network</div>
+              </div>
+              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="text-xl font-light text-white">12</div>
+                <div className="text-xs text-indigo-200">Opportunities</div>
+              </div>
+              <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="text-xl font-light text-white">98%</div>
+                <div className="text-xs text-indigo-200">Match Rate</div>
+              </div>
+            </div>
+            
+            {/* Professional Search */}
+            <div className="relative">
+              <input 
+                type="text" 
+                placeholder="Search opportunities, professionals, companies..."
+                className="w-full pl-12 pr-4 py-3 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+              />
+              <svg className="w-5 h-5 absolute left-4 top-4 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
           </div>
         </div>
 
