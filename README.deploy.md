@@ -48,7 +48,7 @@ If you prefer manual setup instead of using the Blueprint:
 - Configure:
   - **Name**: `jobchain-app`
   - **Environment**: `Node`
-  - **Build Command**: `npm install && npm run build`
+  - **Build Command**: `npm ci && cp vite.config.production.ts vite.config.ts && npm run build`
   - **Start Command**: `npm start`
   - **Plan**: Starter ($7/month) or Free tier
 
@@ -99,19 +99,24 @@ To use a custom domain:
 ## Troubleshooting
 
 ### Build Failures
-- Check that all dependencies are listed in `package.json`
-- Ensure Node.js version compatibility (18+ recommended)
-- Review build logs for specific error messages
+- **Error**: Cannot find Replit packages
+  - **Solution**: Build command automatically uses production Vite config
+- **Error**: npm engine warnings
+  - **Solution**: Node 18+ and npm 9+ are enforced in package.json
+- **Error**: Module resolution issues
+  - **Solution**: All dependencies properly listed in production package.json
 
 ### Database Connection Issues
-- Verify `DATABASE_URL` is correctly set
-- Check database is running and accessible
-- Review connection string format
+- Verify `DATABASE_URL` is correctly set in Render dashboard
+- Check database is running and accessible in Neon console
+- Review connection string format matches PostgreSQL standard
 
 ### Application Not Starting
 - Check that `PORT` environment variable is set to `10000`
-- Verify `npm start` command works locally
-- Review application logs in Render dashboard
+- Verify health check endpoint `/api/health` responds
+- Review application logs in Render dashboard for specific errors
+
+For detailed troubleshooting, see `DEPLOYMENT_FIXES.md`
 
 ## Features Included
 
