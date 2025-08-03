@@ -465,7 +465,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { currentPage, userAgent, screenWidth, screenHeight, timestamp } = req.body;
       
-      if (!openaiClient) {
+      if (!aiService) {
         // Fallback analysis for demo
         const demoResult = {
           overallScore: 78,
@@ -561,15 +561,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       Focus on actionable, specific recommendations that would improve user engagement and professional appeal.
       `;
 
-      const completion = await openaiClient.chat.completions.create({
-        model: "gpt-4o",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.7,
+      const analysisResult = await aiService.analyzeDesign({
+        currentPage,
+        userAgent,
+        screenWidth,
+        screenHeight,
+        timestamp
       });
 
-      const aiResponse = completion.choices[0].message.content;
-      const analysisResult = JSON.parse(aiResponse || '{"overallScore":75,"suggestions":[],"trends":[],"userExperienceIssues":[]}');
-      
       res.json(analysisResult);
     } catch (error: any) {
       console.error('AI design analysis error:', error);

@@ -84,14 +84,14 @@ export default function Messages() {
             const isOwn = message.senderId === "current-user-id"; // TODO: Get from auth
             const prevMessage = messages[index - 1];
             const showDateHeader = index === 0 || 
-              formatDate(message.createdAt) !== formatDate(prevMessage?.createdAt || null);
+              formatDate(typeof message.createdAt === 'string' ? message.createdAt : new Date().toISOString()) !== formatDate(typeof prevMessage?.createdAt === 'string' ? prevMessage.createdAt : new Date().toISOString());
 
             return (
               <div key={message.id}>
                 {showDateHeader && (
                   <div className="text-center mb-4">
                     <span className="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-xs">
-                      {formatDate(message.createdAt || new Date().toISOString())}
+                      {formatDate(typeof message.createdAt === 'string' ? message.createdAt : new Date().toISOString())}
                     </span>
                   </div>
                 )}
@@ -105,7 +105,7 @@ export default function Messages() {
                   >
                     <p className="text-sm">{message.content}</p>
                     <p className={`text-xs mt-1 ${isOwn ? 'text-blue-100' : 'text-gray-500'}`}>
-                      {formatTime(message.createdAt || new Date().toISOString())}
+                      {formatTime(typeof message.createdAt === 'string' ? message.createdAt : new Date().toISOString())}
                     </p>
                   </div>
                 </div>

@@ -24,8 +24,9 @@ export default function Jobs() {
   });
 
   const unreadCount = Array.isArray(notifications) ? notifications.filter((n: any) => !n.isRead).length : 0;
+  const jobsArray = Array.isArray(jobs) ? jobs : [];
 
-  const filteredJobs = jobs.filter((job: any) => {
+  const filteredJobs = jobsArray.filter((job: any) => {
     const matchesSearch = !searchQuery || 
       job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       job.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -81,15 +82,15 @@ export default function Jobs() {
           {/* Job Stats */}
           <div className="grid grid-cols-3 gap-3 text-center">
             <div>
-              <div className="text-lg font-bold">{jobs.length}</div>
+              <div className="text-lg font-bold">{jobsArray.length}</div>
               <div className="text-xs text-purple-200">Total Jobs</div>
             </div>
             <div>
-              <div className="text-lg font-bold">{jobs.filter((j: any) => j.location?.toLowerCase().includes('remote')).length}</div>
+              <div className="text-lg font-bold">{jobsArray.filter((j: any) => j.location?.toLowerCase().includes('remote')).length}</div>
               <div className="text-xs text-purple-200">Remote</div>
             </div>
             <div>
-              <div className="text-lg font-bold">{jobs.filter((j: any) => j.paymentVerified).length}</div>
+              <div className="text-lg font-bold">{jobsArray.filter((j: any) => j.paymentVerified).length}</div>
               <div className="text-xs text-purple-200">Verified</div>
             </div>
           </div>

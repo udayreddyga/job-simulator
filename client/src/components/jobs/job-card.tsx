@@ -119,7 +119,7 @@ export default function JobCard({ job, showSocialActions = false }: JobCardProps
                   <h4 className="text-gray-600 text-sm mb-1">{job.company || 'Company'}</h4>
                   <div className="flex items-center space-x-1 text-xs text-gray-500">
                     <Clock className="w-3 h-3" />
-                    <span>{getTimeAgo(job.createdAt || new Date().toISOString())}</span>
+                    <span>{getTimeAgo(typeof job.createdAt === 'string' ? job.createdAt : new Date().toISOString())}</span>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">

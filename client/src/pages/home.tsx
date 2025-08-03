@@ -63,7 +63,7 @@ export default function Home() {
             </div>
 
             {/* Social Feed */}
-            <SocialFeed filter={feedFilter} />
+            <SocialFeed filter={feedFilter} onFilterChange={setFeedFilter} />
           </div>
 
           {/* Right Column - Sidebar (Desktop) */}
