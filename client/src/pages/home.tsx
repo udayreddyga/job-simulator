@@ -38,7 +38,10 @@ export default function Home() {
         />
       </main>
 
-      <MobileBottomNav currentPage="home" />
+      <MobileBottomNav 
+        currentPage="home" 
+        onPostClick={() => setShowJobPostModal(true)}
+      />
 
       {/* Floating Action Button */}
       <Button

@@ -6,11 +6,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Send, ArrowLeft } from "lucide-react";
+import JobPostModal from "@/components/jobs/job-post-modal";
 import type { Message } from "@shared/schema";
 
 export default function Messages() {
   const [selectedConversation, setSelectedConversation] = useState<string | null>(null);
   const [newMessage, setNewMessage] = useState("");
+  const [showJobPostModal, setShowJobPostModal] = useState(false);
 
   const { data: conversations } = useQuery({
     queryKey: ['/api/messages/conversations'],
@@ -190,7 +192,15 @@ export default function Messages() {
         </div>
       </main>
 
-      <MobileBottomNav currentPage="messages" />
+      <MobileBottomNav 
+        currentPage="messages" 
+        onPostClick={() => setShowJobPostModal(true)}
+      />
+      
+      <JobPostModal 
+        open={showJobPostModal}
+        onOpenChange={setShowJobPostModal}
+      />
     </div>
   );
 }

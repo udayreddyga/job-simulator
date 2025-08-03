@@ -9,12 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, Users, Briefcase, MapPin, Building } from "lucide-react";
+import JobPostModal from "@/components/jobs/job-post-modal";
 import type { Job, User } from "@shared/schema";
 
 export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("jobs");
   const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [showJobPostModal, setShowJobPostModal] = useState(false);
 
   // Debounce search query
   useState(() => {
@@ -186,7 +188,15 @@ export default function SearchPage() {
         </div>
       </main>
 
-      <MobileBottomNav currentPage="search" />
+      <MobileBottomNav 
+        currentPage="search" 
+        onPostClick={() => setShowJobPostModal(true)}
+      />
+      
+      <JobPostModal 
+        open={showJobPostModal}
+        onOpenChange={setShowJobPostModal}
+      />
     </div>
   );
 }

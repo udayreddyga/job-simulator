@@ -10,10 +10,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Edit, MapPin, Link as LinkIcon, Wallet, Briefcase, Users } from "lucide-react";
+import JobPostModal from "@/components/jobs/job-post-modal";
 
 export default function Profile() {
   const { user, updateUser } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
+  const [showJobPostModal, setShowJobPostModal] = useState(false);
   const [formData, setFormData] = useState({
     firstName: user?.firstName || '',
     lastName: user?.lastName || '',
@@ -251,7 +253,15 @@ export default function Profile() {
         </div>
       </main>
 
-      <MobileBottomNav currentPage="profile" />
+      <MobileBottomNav 
+        currentPage="profile" 
+        onPostClick={() => setShowJobPostModal(true)}
+      />
+      
+      <JobPostModal 
+        open={showJobPostModal}
+        onOpenChange={setShowJobPostModal}
+      />
     </div>
   );
 }

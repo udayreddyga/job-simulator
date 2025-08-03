@@ -3,33 +3,39 @@ import { Home, Search, Plus, MessageCircle, User } from "lucide-react";
 
 interface MobileBottomNavProps {
   currentPage?: string;
+  onPostClick?: () => void;
 }
 
-export default function MobileBottomNav({ currentPage }: MobileBottomNavProps) {
+export default function MobileBottomNav({ currentPage, onPostClick }: MobileBottomNavProps) {
   const [, setLocation] = useLocation();
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home', path: '/' },
     { id: 'search', icon: Search, label: 'Search', path: '/search' },
-    { id: 'post', icon: Plus, label: 'Post', path: '/post' },
+    { id: 'post', icon: Plus, label: 'Post', action: 'post' },
     { id: 'messages', icon: MessageCircle, label: 'Messages', path: '/messages' },
     { id: 'profile', icon: User, label: 'Profile', path: '/profile' },
   ];
 
-  const handleNavigation = (path: string) => {
-    setLocation(path);
+  const handleNavigation = (item: any) => {
+    if (item.action === 'post' && onPostClick) {
+      onPostClick();
+    } else if (item.path) {
+      setLocation(item.path);
+    }
   };
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40">
       <div className="flex justify-around py-2">
-        {navItems.map(({ id, icon: Icon, label, path }) => {
+        {navItems.map((item) => {
+          const { id, icon: Icon, label } = item;
           const isActive = currentPage === id;
           
           return (
             <button
               key={id}
-              onClick={() => handleNavigation(path)}
+              onClick={() => handleNavigation(item)}
               className={`flex flex-col items-center py-2 px-4 transition-colors ${
                 isActive 
                   ? 'text-primary' 

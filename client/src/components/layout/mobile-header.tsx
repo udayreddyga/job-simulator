@@ -47,7 +47,15 @@ export default function MobileHeader({ unreadNotifications = 0, onShowWallet }: 
               </span>
             </Button>
             
-            <Button variant="ghost" size="icon" className="relative">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="relative"
+              onClick={() => {
+                // TODO: Navigate to notifications page when implemented
+                console.log('Notifications clicked');
+              }}
+            >
               <Bell className="w-5 h-5 text-gray-600" />
               {unreadNotifications > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs text-white flex items-center justify-center">
