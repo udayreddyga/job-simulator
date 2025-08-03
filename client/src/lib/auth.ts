@@ -11,6 +11,9 @@ export interface LoginCredentials {
   password: string;
 }
 
+// Alias for backward compatibility
+export type LoginData = LoginCredentials;
+
 export interface RegisterData {
   username: string;
   email?: string;
@@ -60,14 +63,16 @@ export const setUserData = (user: User): void => {
 // Auth API calls
 export const login = async (credentials: LoginCredentials): Promise<AuthResponse> => {
   try {
-    const response = await apiRequest('POST', '/api/auth/login', credentials);
-    const data = await response.json();
+    const response = await apiRequest('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
     
     // Store auth data
-    setAuthToken(data.token);
-    setUserData(data.user);
+    setAuthToken(response.token);
+    setUserData(response.user);
     
-    return data;
+    return response;
   } catch (error) {
     console.error('Login error:', error);
     throw new Error(error instanceof Error ? error.message : 'Login failed');
@@ -76,14 +81,16 @@ export const login = async (credentials: LoginCredentials): Promise<AuthResponse
 
 export const register = async (userData: RegisterData): Promise<AuthResponse> => {
   try {
-    const response = await apiRequest('POST', '/api/auth/register', userData);
-    const data = await response.json();
+    const response = await apiRequest('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(userData),
+    });
     
     // Store auth data
-    setAuthToken(data.token);
-    setUserData(data.user);
+    setAuthToken(response.token);
+    setUserData(response.user);
     
-    return data;
+    return response;
   } catch (error) {
     console.error('Registration error:', error);
     throw new Error(error instanceof Error ? error.message : 'Registration failed');
@@ -101,8 +108,7 @@ export const getCurrentUser = async (): Promise<User | null> => {
   if (!token) return null;
 
   try {
-    const response = await apiRequest('GET', '/api/auth/user');
-    const user = await response.json();
+    const user = await apiRequest('/api/auth/user');
     setUserData(user);
     return user;
   } catch (error) {
@@ -117,8 +123,10 @@ export const getCurrentUser = async (): Promise<User | null> => {
 
 export const updateProfile = async (updates: Partial<User>): Promise<User> => {
   try {
-    const response = await apiRequest('PUT', '/api/users/profile', updates);
-    const updatedUser = await response.json();
+    const updatedUser = await apiRequest('/api/users/profile', {
+      method: 'PUT',
+      body: JSON.stringify(updates),
+    });
     setUserData(updatedUser);
     return updatedUser;
   } catch (error) {

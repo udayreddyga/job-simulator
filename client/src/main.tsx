@@ -12,4 +12,8 @@ const AppWithProviders = () => (
   </AuthProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<AppWithProviders />);
+const rootElement = document.getElementById("root");
+if (rootElement) {
+  const root = createRoot(rootElement);
+  root.render(<AppWithProviders />);
+}
