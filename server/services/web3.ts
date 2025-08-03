@@ -21,8 +21,17 @@ export class Web3Service {
   private requiredFees: { [key: string]: string };
 
   constructor() {
-    // Admin wallet addresses for receiving platform fees
-    this.adminWallet = process.env.ADMIN_WALLET_ADDRESS || "0x742d35Cc6536C0532925a3b8D0b4E7C6a77365d9";
+    // Admin wallet addresses for receiving platform fees - using proper checksummed address
+    const defaultWallet = "0x742d35Cc6536C0532925a3b8D0b4E7C6a77365d9";
+    const adminWalletRaw = process.env.ADMIN_WALLET_ADDRESS || defaultWallet;
+    
+    // Convert to proper checksum format
+    try {
+      this.adminWallet = ethers.getAddress(adminWalletRaw.toLowerCase());
+    } catch (error) {
+      console.warn('Invalid admin wallet address, using default:', error);
+      this.adminWallet = ethers.getAddress(defaultWallet.toLowerCase());
+    }
     
     // Required fees for job posting
     this.requiredFees = {

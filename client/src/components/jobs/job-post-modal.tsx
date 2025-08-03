@@ -43,8 +43,10 @@ export default function JobPostModal({ open, onOpenChange }: JobPostModalProps) 
 
   const createJobMutation = useMutation({
     mutationFn: async (jobData: any) => {
-      const response = await apiRequest('POST', '/api/jobs', jobData);
-      return response.json();
+      return await apiRequest('/api/jobs', {
+        method: 'POST',
+        body: JSON.stringify(jobData),
+      });
     },
     onSuccess: () => {
       toast({

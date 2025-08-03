@@ -57,7 +57,16 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           const chainId = await window.ethereum.request({ method: 'eth_chainId' });
           
           const networkName = chainId === '0x1' ? 'ethereum' : 'polygon';
-          const walletAddress = accounts[0];
+          let walletAddress = accounts[0];
+          
+          // Normalize the wallet address to prevent checksum issues
+          try {
+            const { ethers } = await import('ethers');
+            walletAddress = ethers.getAddress(walletAddress);
+          } catch (error) {
+            console.warn('Could not validate wallet address checksum:', error);
+            walletAddress = walletAddress.toLowerCase();
+          }
           
           setAddress(walletAddress);
           setNetwork(networkName);
@@ -107,12 +116,14 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const verifyPayment = async (txHash: string, jobId: string): Promise<boolean> => {
     try {
-      const response = await apiRequest('POST', `/api/jobs/${jobId}/verify-payment`, {
-        transactionHash: txHash,
-        network: network,
+      const result = await apiRequest(`/api/jobs/${jobId}/verify-payment`, {
+        method: 'POST',
+        body: JSON.stringify({
+          transactionHash: txHash,
+          network: network,
+        }),
       });
       
-      const result = await response.json();
       return result.verification.isValid;
     } catch (error) {
       console.error('Failed to verify payment:', error);
@@ -129,7 +140,17 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       // Get admin wallet address
       const feesResponse = await fetch('/api/web3/fees');
       const fees = await feesResponse.json();
-      const adminWallet = fees.adminWallet;
+      let adminWallet = fees.adminWallet;
+      
+      // Ensure proper checksumming for Ethereum addresses
+      if (network !== 'solana' && adminWallet.startsWith('0x')) {
+        try {
+          const { ethers } = await import('ethers');
+          adminWallet = ethers.getAddress(adminWallet);
+        } catch (error) {
+          console.warn('Could not validate admin wallet checksum:', error);
+        }
+      }
 
       if (network === 'solana') {
         if (typeof window.solana !== 'undefined' && window.solana.isPhantom) {
