@@ -92,8 +92,10 @@ Preferred communication style: Simple, everyday language.
 
 ## Deployment Configuration (Render Ready)
 - **Health Check Endpoint**: `/api/health` for monitoring
-- **Environment Variables**: Configured for production deployment
+- **Environment Variables**: Configured for production deployment with .env.example template
 - **Build Scripts**: Production build pipeline with TypeScript compilation
 - **Docker Support**: Dockerfile for containerized deployment
-- **Database**: PostgreSQL with automatic schema deployment
-- **Port Configuration**: Dynamic port binding for cloud deployment
+- **Database**: PostgreSQL with automatic schema deployment via Drizzle ORM
+- **Port Configuration**: Dynamic port binding for cloud deployment (PORT=10000 for Render)
+- **Render Blueprint**: render.yaml configured for automated deployment
+- **Clean Dependencies**: Removed Replit-specific plugins for universal deployment
