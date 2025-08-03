@@ -90,6 +90,13 @@ Preferred communication style: Simple, everyday language.
 - **Social Actions**: Like, comment, and share functionality on network posts
 - **Navigation**: All bottom navigation tabs work and navigate between pages
 
+## Demo Data Management
+- **Automatic Seeding**: Production environment automatically seeds demo data on startup
+- **Demo Users**: Sarah Johnson (Full-Stack Developer) and Alex Chen (Blockchain Engineer)
+- **Demo Jobs**: Active job listings with complete details and company information
+- **Demo Posts**: Social feed content with engagement metrics and professional networking posts
+- **Production Ready**: Demo data ensures immediate content visibility in production deployment
+
 ## Deployment Configuration (Render Ready)
 - **Health Check Endpoint**: `/api/health` for monitoring
 - **Environment Variables**: Configured for production deployment with .env.example template

@@ -84,6 +84,16 @@ After successful deployment, you'll have:
 - ✅ Social feed and connections
 - ✅ Job posting and applications
 - ✅ Mobile-responsive design
+- ✅ Demo jobs and user profiles (automatically seeded)
+
+## 🌱 Demo Data Seeding
+
+The application now automatically seeds demo data in production, including:
+- **Demo Users**: Sarah Johnson (Full-Stack Developer) and Alex Chen (Blockchain Engineer)
+- **Demo Jobs**: React Developer and Smart Contract Developer positions
+- **Demo Posts**: Professional networking content with engagement metrics
+
+This ensures your production deployment will show active content immediately!
 
 ## 🔍 Troubleshooting
 
