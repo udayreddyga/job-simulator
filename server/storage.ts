@@ -239,6 +239,35 @@ export class DatabaseStorage implements IStorage {
       .offset(offset);
   }
 
+  async getPostsWithAuthors(limit = 20, offset = 0): Promise<any[]> {
+    return await db
+      .select({
+        id: posts.id,
+        content: posts.content,
+        authorId: posts.authorId,
+        type: posts.type,
+        likes: posts.likes,
+        comments: posts.comments,
+        shares: posts.shares,
+        createdAt: posts.createdAt,
+        updatedAt: posts.updatedAt,
+        author: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          username: users.username,
+          title: users.title,
+          profileImageUrl: users.profileImageUrl,
+          location: users.location,
+        }
+      })
+      .from(posts)
+      .leftJoin(users, eq(posts.authorId, users.id))
+      .orderBy(desc(posts.createdAt))
+      .limit(limit)
+      .offset(offset);
+  }
+
   async getUserPosts(userId: string): Promise<Post[]> {
     return await db
       .select()

@@ -1,5 +1,5 @@
 import { useLocation } from "wouter";
-import { Home, Search, Plus, MessageCircle, User } from "lucide-react";
+import { Home, Search, Plus, MessageCircle, User, Users } from "lucide-react";
 
 interface MobileBottomNavProps {
   currentPage?: string;
@@ -11,7 +11,7 @@ export default function MobileBottomNav({ currentPage, onPostClick }: MobileBott
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home', path: '/' },
-    { id: 'search', icon: Search, label: 'Search', path: '/search' },
+    { id: 'network', icon: Users, label: 'Network', path: '/network' },
     { id: 'post', icon: Plus, label: 'Post', action: 'post' },
     { id: 'messages', icon: MessageCircle, label: 'Messages', path: '/messages' },
     { id: 'profile', icon: User, label: 'Profile', path: '/profile' },

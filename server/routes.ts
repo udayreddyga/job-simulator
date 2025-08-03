@@ -351,15 +351,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const offset = parseInt(req.query.offset as string) || 0;
       const type = req.query.type as string;
 
-      let posts;
+      let posts = await storage.getPostsWithAuthors(limit, offset);
+      
       if (type === 'jobs') {
-        posts = await storage.getPosts(limit, offset);
         posts = posts.filter(post => post.type === 'job');
       } else if (type === 'network') {
-        posts = await storage.getPosts(limit, offset);
         posts = posts.filter(post => post.type === 'post');
-      } else {
-        posts = await storage.getPosts(limit, offset);
       }
 
       res.json(posts);

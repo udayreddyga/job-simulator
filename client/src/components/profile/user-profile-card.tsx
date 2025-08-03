@@ -15,10 +15,13 @@ export default function UserProfileCard() {
   
   const extractSkillsMutation = useMutation({
     mutationFn: async () => {
-      const response = await apiRequest('POST', '/api/ai/extract-skills', {
-        text: user?.bio || `${user?.title} with experience in technology`,
+      const response = await apiRequest('/api/ai/extract-skills', {
+        method: 'POST',
+        body: JSON.stringify({
+          text: user?.bio || `${user?.title} with experience in technology`,
+        }),
       });
-      return response.json();
+      return response;
     },
     onSuccess: (data) => {
       if (data.skills && data.skills.length > 0) {

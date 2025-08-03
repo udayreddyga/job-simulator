@@ -13,6 +13,7 @@ import Home from "@/pages/home";
 import Profile from "@/pages/profile";
 import Search from "@/pages/search";
 import Messages from "@/pages/messages";
+import Network from "@/pages/network";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -234,6 +235,7 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/search" component={Search} />
       <Route path="/messages" component={Messages} />
+      <Route path="/network" component={Network} />
       <Route component={NotFound} />
     </Switch>
   );

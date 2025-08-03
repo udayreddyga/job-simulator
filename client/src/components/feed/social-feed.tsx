@@ -214,7 +214,7 @@ export default function SocialFeed({ filter, onFilterChange }: SocialFeedProps) 
                                   {post.author.location}
                                 </div>
                               )}
-                              <span>• {formatTimeAgo(post.createdAt || new Date().toISOString())}</span>
+                              <span>• {formatTimeAgo(typeof post.createdAt === 'string' ? post.createdAt : new Date().toISOString())}</span>
                             </div>
                           </div>
                           <Button
